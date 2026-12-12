@@ -30,5 +30,13 @@
 
     /* Motion */
     --syrax-transition-duration: 150ms;
+
+    /* Card */
+    --syrax-card: var(--syrax-background);
+    --syrax-card-foreground: var(--syrax-foreground);
+    --syrax-card-radius: calc(var(--syrax-radius) * 2);
+
+    --syrax-card-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.08);
   }
 }
