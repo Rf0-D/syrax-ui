@@ -659,3 +659,50 @@ body {
 .cards-grid {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
+
+
+/* ========================================
+   Dialog documentation
+   ======================================== */
+
+.docs-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.docs-dialog-heading h2 {
+  margin: 0;
+}
+
+.docs-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.docs-dialog-form p {
+  margin: 0;
+}
+
+.docs-dialog-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.docs-dialog-demo p {
+  margin: 0;
+  color: var(--syrax-muted-foreground);
+  font-size: 13px;
+  text-align: center;
+}
+
+.docs-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

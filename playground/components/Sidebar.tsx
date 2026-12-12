@@ -19,8 +19,9 @@ const componentItems = [
   { id: "button", label: "Button", available: true },
   { id: "input", label: "Input", available: true },
   { id: "card", label: "Card", available: true },
-  { id: "dialog", label: "Dialog", available: false },
+  { id: "dialog", label: "Dialog", available: true },
 ] as const;
+
 
 export default function Sidebar({
   currentPage,

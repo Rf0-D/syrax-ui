@@ -10,6 +10,7 @@ import ThemingPage from "./pages/ThemingPage";
 import ButtonPage from "./pages/ButtonPage";
 import InputPage from "./pages/InputPage";
 import CardPage from "./pages/CardPage";
+import DialogPage from "./pages/DialogPage";
 
 import { useNavigation } from "./navigation";
 
@@ -48,6 +49,8 @@ export default function App() {
 
       case "card":
         return <CardPage />;
+      case "dialog":
+        return <DialogPage />;
 
       default:
         return <IntroductionPage />;

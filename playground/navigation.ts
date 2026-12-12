@@ -8,7 +8,9 @@ export const routes = {
   button: "/components/button",
   input: "/components/input",
   card: "/components/card",
+  dialog: "/components/dialog",
 } as const;
+
 
 export type PlaygroundPage = keyof typeof routes;
 
