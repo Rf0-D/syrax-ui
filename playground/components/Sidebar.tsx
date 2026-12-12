@@ -1,11 +1,35 @@
-const components = [
-  { name: "Button", available: true },
-  { name: "Input", available: false },
-  { name: "Card", available: false },
-  { name: "Dialog", available: false },
-];
+interface SidebarProps {
+  currentPage:
+    | "introduction"
+    | "installation"
+    | "theming"
+    | "button";
+  onNavigate: (
+    page:
+      | "introduction"
+      | "installation"
+      | "theming"
+      | "button"
+  ) => void;
+}
 
-export default function Sidebar() {
+const gettingStartedItems = [
+  { id: "introduction", label: "Introduction" },
+  { id: "installation", label: "Installation" },
+  { id: "theming", label: "Theming" },
+] as const;
+
+const componentItems = [
+  { id: "button", label: "Button", available: true },
+  { id: "input", label: "Input", available: false },
+  { id: "card", label: "Card", available: false },
+  { id: "dialog", label: "Dialog", available: false },
+] as const;
+
+export default function Sidebar({
+  currentPage,
+  onNavigate,
+}: SidebarProps) {
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -17,35 +41,79 @@ export default function Sidebar() {
         Native Component Library
       </p>
 
-      <nav>
-        <p className="nav-title">COMPONENTS</p>
+      <nav className="sidebar-nav">
+        <div className="nav-group">
+          <p className="nav-title">GETTING STARTED</p>
 
-        {components.map((component) => (
-          <button
-            key={component.name}
-            type="button"
-            disabled={!component.available}
-            aria-current={
-              component.available ? "page" : undefined
-            }
-            className={
-              component.available
-                ? "nav-item active"
-                : "nav-item"
-            }
-          >
-            {component.name}
+          <div className="nav-list">
+            {gettingStartedItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={
+                  currentPage === item.id
+                    ? "nav-item active"
+                    : "nav-item"
+                }
+                aria-current={
+                  currentPage === item.id
+                    ? "page"
+                    : undefined
+                }
+                onClick={() => onNavigate(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-            {!component.available && (
-              <span className="coming-soon">Soon</span>
-            )}
-          </button>
-        ))}
+        <div className="nav-group">
+          <p className="nav-title">COMPONENTS</p>
+
+          <div className="nav-list">
+            {componentItems.map((item) => {
+              if (!item.available) {
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled
+                    className="nav-item"
+                  >
+                    <span>{item.label}</span>
+                    <span className="coming-soon">Soon</span>
+                  </button>
+                );
+              }
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={
+                    currentPage === item.id
+                      ? "nav-item active"
+                      : "nav-item"
+                  }
+                  aria-current={
+                    currentPage === item.id
+                      ? "page"
+                      : undefined
+                  }
+                  onClick={() => onNavigate(item.id)}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </nav>
 
-      <footer className="sidebar-footer">
-        @cold/uix
-      </footer>
+      <div className="sidebar-separator" />
+
+      <footer className="sidebar-footer">@cold/uix</footer>
     </aside>
   );
 }
