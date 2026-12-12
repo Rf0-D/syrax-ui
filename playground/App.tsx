@@ -13,7 +13,17 @@ import CardPage from "./pages/CardPage";
 import DialogPage from "./pages/DialogPage";
 import DropdownMenuPage from "./pages/DropdownMenuPage";
 import SeverInfinityListWrapperPage from "./pages/tools/SeverInfinityListWrapperPage";
-import ServerRequestManagerPage from "./pages/tools/ServerRequestManagerPage";
+import ServerRequestManagerPage
+  from "./pages/tools/server-request-manager/OverviewPage";
+import ToolsIntroductionPage
+  from "./pages/tools/IntroductionPage";
+
+import ServerRequestManagerQuickStartPage
+  from "./pages/tools/server-request-manager/QuickStartPage";
+
+import ServerRequestManagerApiReferencePage
+  from "./pages/tools/server-request-manager/ApiReferencePage";
+
 
 import { useNavigation } from "./navigation";
 
@@ -60,6 +70,20 @@ export default function App() {
         return <SeverInfinityListWrapperPage />;
       case "serverRequestManager":
         return <ServerRequestManagerPage />;
+      case "toolsIntroduction":
+        return <ToolsIntroductionPage />;
+
+      case "serverRequestManager":
+        return <ServerRequestManagerPage />;
+
+      case "serverRequestManagerQuickStart":
+        return <ServerRequestManagerQuickStartPage />;
+
+      case "serverRequestManagerApiReference":
+        return <ServerRequestManagerApiReferencePage />;
+
+      case "severInfinityListWrapper":
+        return <SeverInfinityListWrapperPage />;
       default:
         return <IntroductionPage />;
     }

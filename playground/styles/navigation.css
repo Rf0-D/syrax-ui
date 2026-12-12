@@ -1,0 +1,242 @@
+/* ========================================
+   Documentation navigation
+   ======================================== */
+
+.docs-navigation {
+  flex: 1 1 auto;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--syrax-border)
+    transparent;
+}
+
+/* ========================================
+   Navigation lists
+   ======================================== */
+
+.docs-nav-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  margin: 0;
+  padding: 0;
+
+  min-width: 0;
+
+  list-style: none;
+}
+
+.docs-nav-list[data-depth="0"] {
+  gap: 24px;
+}
+
+.docs-nav-list li {
+  min-width: 0;
+}
+
+/* ========================================
+   Navigation groups
+   ======================================== */
+
+.docs-nav-group {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.docs-nav-group-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  width: 100%;
+
+  padding: 10px 8px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: var(--syrax-foreground);
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.docs-nav-group-button > span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.docs-nav-group-button[data-depth="0"] {
+  margin-bottom: 6px;
+
+  color:
+    var(--syrax-muted-foreground);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.docs-nav-group-button:hover {
+  background: var(--syrax-muted);
+}
+
+.docs-nav-chevron {
+  flex-shrink: 0;
+
+  color:
+    var(--syrax-muted-foreground);
+
+  transition: transform 150ms ease;
+}
+
+.docs-nav-chevron[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+/* ========================================
+   Nested groups
+   ======================================== */
+
+.docs-nav-children {
+  min-width: 0;
+}
+
+.docs-nav-children[hidden] {
+  display: none;
+}
+
+.docs-nav-list[data-depth="2"],
+.docs-nav-list[data-depth="3"],
+.docs-nav-list[data-depth="4"] {
+  margin-left: 8px;
+  padding-left: 8px;
+
+  border-left:
+    1px solid var(--syrax-border);
+}
+
+/* ========================================
+   Navigation links
+   ======================================== */
+
+.docs-nav-link {
+  box-sizing: border-box;
+
+  display: block;
+
+  width: 100%;
+
+  padding: 10px 10px;
+
+  border-radius: 6px;
+
+  color:
+    var(--syrax-muted-foreground);
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.docs-nav-link:hover {
+  background: var(--syrax-muted);
+
+  color: var(--syrax-foreground);
+}
+
+.docs-nav-link[data-active="true"] {
+  background: var(--syrax-muted);
+
+  color: var(--syrax-foreground);
+
+  font-weight: 600;
+}
+
+/* ========================================
+   Pending documentation
+   ======================================== */
+
+.docs-nav-pending {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 6px;
+
+  width: 100%;
+
+  padding: 9px 10px;
+
+  color:
+    var(--syrax-muted-foreground);
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  opacity: 0.55;
+
+  cursor: default;
+}
+
+.docs-nav-pending > span {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.docs-nav-pending small {
+  flex-shrink: 0;
+
+  font-size: 9px;
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+.docs-nav-link:focus-visible,
+.docs-nav-group-button:focus-visible {
+  outline: 2px solid var(--syrax-ring);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-nav-chevron,
+  .docs-nav-link {
+    transition: none;
+  }
+}
