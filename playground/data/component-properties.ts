@@ -405,3 +405,208 @@ export const dialogCloseProperties = [
       "Additional CSS classes.",
   },
 ] as const satisfies readonly PropertyDefinition[];
+
+
+export const severInfinityListWrapperProperties = [
+  {
+    name: "endpoint",
+    type: "string",
+    required: true,
+    description:
+      "Backend endpoint requested automatically by ServerRequestManager.",
+  },
+  {
+    name: "item",
+    type: "ServerListRenderer<TData>",
+    required: true,
+    description:
+      "Renders each record on the server.",
+  },
+  {
+    name: "params",
+    type: "ServerListParams",
+    defaultValue: "{}",
+    description:
+      "Pagination parameters and backend filters.",
+  },
+  {
+    name: "access",
+    type: "boolean",
+    defaultValue: "false",
+    description:
+      "Enables authenticated requests.",
+  },
+  {
+    name: "host",
+    type: "string",
+    defaultValue: "default",
+    description:
+      "Selects a configured backend host.",
+  },
+  {
+    name: "cache",
+    type: "RequestCache | boolean",
+    description:
+      "Controls caching for public requests.",
+  },
+  {
+    name: "serverTag",
+    type: "string[]",
+    description:
+      "Next.js cache tags for cacheable responses.",
+  },
+  {
+    name: "revalidate",
+    type: "number | false",
+    description:
+      "Time-based cache revalidation in seconds.",
+  },
+  {
+    name: "requestManager",
+    type: "ServerRequestManager",
+    defaultValue: "Configured manager",
+    description:
+      "Overrides the default server request manager.",
+  },
+  {
+    name: "fetcher",
+    type: "ServerListFetcher<TData>",
+    defaultValue: "Internal manager",
+    description:
+      "Optional custom server-side fetching function.",
+  },
+  {
+    name: "responseAdapter",
+    type: "ServerListResponseAdapter<TData>",
+    defaultValue: "Automatic",
+    description:
+      "Normalizes custom pagination response formats.",
+  },
+  {
+    name: "pageSize",
+    type: "number",
+    defaultValue: "9",
+    description:
+      "Number of records requested per page.",
+  },
+  {
+    name: "pageParam",
+    type: "string",
+    defaultValue: "page",
+    description:
+      "URL parameter used for pagination.",
+  },
+  {
+    name: "getItemKey",
+    type: "(item: TData) => Key",
+    defaultValue: "item.id",
+    description:
+      "Provides a stable identifier for each record.",
+  },
+  {
+    name: "header",
+    type: "(count: number) => ReactNode",
+    description:
+      "Renders an optional list header.",
+  },
+  {
+    name: "fallback",
+    type: "ReactNode",
+    defaultValue: "Spinner",
+    description:
+      "Initial Suspense loading state.",
+  },
+  {
+    name: "loadingMore",
+    type: "ReactNode",
+    defaultValue: "Spinner",
+    description:
+      "Loading state for incremental pagination.",
+  },
+  {
+    name: "noDataMessage",
+    type: "ReactNode",
+    defaultValue: "No data available.",
+    description:
+      "Content displayed when no records are available.",
+  },
+  {
+    name: "endMessage",
+    type: "ReactNode",
+    defaultValue: "You're all caught up!",
+    description:
+      "Content displayed at the end of the list.",
+  },
+  {
+    name: "className",
+    type: "string",
+    description:
+      "CSS classes for the outer container.",
+  },
+  {
+    name: "listClassName",
+    type: "string",
+    description:
+      "CSS classes for the accumulated list.",
+  },
+  {
+    name: "itemWrapperClassName",
+    type: "string",
+    description:
+      "CSS classes for each item container.",
+  },
+  {
+    name: "keyPrefix",
+    type: "string",
+    description:
+      "Optional prefix for item keys and list identity.",
+  },
+  {
+    name: "rootMargin",
+    type: "string",
+    defaultValue: "100px",
+    description:
+      "IntersectionObserver preloading margin.",
+  },
+  {
+    name: "threshold",
+    type: "number",
+    defaultValue: "0",
+    description:
+      "IntersectionObserver visibility threshold.",
+  },
+  {
+    name: "autoLoad",
+    type: "boolean",
+    defaultValue: "true",
+    description:
+      "Automatically loads the next page on scroll.",
+  },
+  {
+    name: "resetOnRefresh",
+    type: "boolean",
+    defaultValue: "true",
+    description:
+      "Resets pagination after a browser reload.",
+  },
+  {
+    name: "resetKey",
+    type: "string | number",
+    description:
+      "Changes the identity of the accumulated list.",
+  },
+  {
+    name: "loadMoreLabel",
+    type: "string",
+    defaultValue: "Load more",
+    description:
+      "Label for the manual pagination button.",
+  },
+  {
+    name: "retryLabel",
+    type: "string",
+    defaultValue: "Retry",
+    description:
+      "Label when pagination navigation does not advance.",
+  },
+] as const satisfies readonly PropertyDefinition[];

@@ -12,6 +12,9 @@ import InputPage from "./pages/InputPage";
 import CardPage from "./pages/CardPage";
 import DialogPage from "./pages/DialogPage";
 import DropdownMenuPage from "./pages/DropdownMenuPage";
+import SeverInfinityListWrapperPage from "./pages/tools/SeverInfinityListWrapperPage";
+import ServerRequestManagerPage from "./pages/tools/ServerRequestManagerPage";
+
 import { useNavigation } from "./navigation";
 
 export default function App() {
@@ -53,6 +56,10 @@ export default function App() {
         return <DialogPage />;
       case "dropdownMenu":
         return <DropdownMenuPage />;
+      case "severInfinityListWrapper":
+        return <SeverInfinityListWrapperPage />;
+      case "serverRequestManager":
+        return <ServerRequestManagerPage />;
       default:
         return <IntroductionPage />;
     }

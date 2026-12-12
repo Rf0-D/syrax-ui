@@ -10,6 +10,8 @@ export const routes = {
   card: "/components/card",
   dialog: "/components/dialog",
   dropdownMenu: "/components/dropdown-menu",
+  severInfinityListWrapper: "/tools/sever-infinity-list-wrapper",
+  serverRequestManager: "/tools/server-request-manager",
 } as const;
 
 

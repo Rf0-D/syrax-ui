@@ -84,14 +84,19 @@ const componentItems: readonly NavigationItem[] = [
   },
 ];
 
-const toolItems = [
-  "Hooks",
-  "Server Queries",
-  "Wrappers",
-] as const;
+const toolItems: readonly NavigationItem[] = [
+  {
+    id: "serverRequestManager",
+    label: "ServerRequestManager",
+  },
+  {
+    id: "severInfinityListWrapper",
+    label: "SeverInfinityListWrapper",
+  },
+];
 
 /* ========================================
-   Storage
+  Storage
    ======================================== */
 
 function getInitialGroups(): SidebarGroups {
@@ -351,24 +356,9 @@ export default function Sidebar({
         <SidebarGroup
           title="Tools"
           expanded={groups.tools}
-          onToggle={() =>
-            toggleGroup("tools")
-          }
+          onToggle={() => toggleGroup("tools")}
         >
-          {toolItems.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className="nav-item"
-              disabled
-            >
-              <span>{item}</span>
-
-              <span className="coming-soon">
-                Soon
-              </span>
-            </button>
-          ))}
+          {toolItems.map(renderNavigationItem)}
         </SidebarGroup>
       </nav>
 
