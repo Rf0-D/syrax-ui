@@ -6,6 +6,8 @@ export const routes = {
   installation: "/installation",
   theming: "/theming",
   button: "/components/button",
+  input: "/components/input",
+  card: "/components/card",
 } as const;
 
 export type PlaygroundPage = keyof typeof routes;

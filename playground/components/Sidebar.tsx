@@ -17,8 +17,8 @@ const gettingStartedItems = [
 
 const componentItems = [
   { id: "button", label: "Button", available: true },
-  { id: "input", label: "Input", available: false },
-  { id: "card", label: "Card", available: false },
+  { id: "input", label: "Input", available: true },
+  { id: "card", label: "Card", available: true },
   { id: "dialog", label: "Dialog", available: false },
 ] as const;
 

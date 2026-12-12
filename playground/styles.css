@@ -600,3 +600,62 @@ body {
     transition: none;
   }
 }
+
+
+/* ========================================
+   Documentation helpers
+   ======================================== */
+
+.documentation {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--syrax-muted-foreground);
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--syrax-muted-foreground);
+}
+
+.docs-stack {
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  gap: 20px;
+}
+
+.docs-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.docs-card-demo {
+  width: 100%;
+  max-width: 360px;
+}
+
+.docs-grid {
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+
+.cards-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
