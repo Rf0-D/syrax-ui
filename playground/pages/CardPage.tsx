@@ -10,6 +10,13 @@ import {
 
 import Preview from "../components/Preview";
 
+import PropertiesTable from "../components/PropertiesTable";
+
+import {
+  cardProperties,
+  compositionProperties,
+} from "../data/component-properties";
+
 export default function CardPage() {
   return (
     <article className="documentation">
@@ -107,6 +114,18 @@ export default function CardPage() {
           </Card>
         </div>
       </Preview>
+
+      <PropertiesTable
+        properties={cardProperties}
+        note="Also supports native HTML div properties."
+      />
+
+      <PropertiesTable
+        title="Card Composition Properties"
+        properties={compositionProperties}
+        note="Shared by CardHeader, CardTitle, CardDescription, CardContent and CardFooter. Each component also supports the native properties of its underlying HTML element."
+      />
+
     </article>
   );
 }

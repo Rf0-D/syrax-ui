@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Button } from "@cold/syrax-ui";
-
 import Preview from "../components/Preview";
+import PropertiesTable from "../components/PropertiesTable";
+
+import {
+  buttonProperties,
+} from "../data/component-properties";
 
 export default function ButtonPage() {
   const [count, setCount] = useState(0);
@@ -83,48 +87,10 @@ export default function ButtonPage() {
         <h2>Properties</h2>
 
         <div className="table-wrapper">
-          <table className="props-table">
-            <thead>
-              <tr>
-                <th>Property</th>
-                <th>Type</th>
-                <th>Default</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>variant</td>
-                <td>ButtonVariant</td>
-                <td>primary</td>
-              </tr>
-              <tr>
-                <td>size</td>
-                <td>sm | md | lg</td>
-                <td>md</td>
-              </tr>
-              <tr>
-                <td>loading</td>
-                <td>boolean</td>
-                <td>false</td>
-              </tr>
-              <tr>
-                <td>disabled</td>
-                <td>boolean</td>
-                <td>false</td>
-              </tr>
-              <tr>
-                <td>type</td>
-                <td>button | submit | reset</td>
-                <td>button</td>
-              </tr>
-              <tr>
-                <td>className</td>
-                <td>string</td>
-                <td>undefined</td>
-              </tr>
-            </tbody>
-          </table>
+          <PropertiesTable
+            properties={buttonProperties}
+            note="Also supports native HTML button properties."
+          />
         </div>
 
         <p className="description">

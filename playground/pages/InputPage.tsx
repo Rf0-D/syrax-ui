@@ -1,6 +1,15 @@
 import { Input, Field, FieldLabel, FieldMessage } from "@cold/syrax-ui";
 
 import Preview from "../components/Preview";
+import PropertiesTable from "../components/PropertiesTable";
+
+import {
+  inputProperties,
+  fieldProperties,
+  fieldLabelProperties,
+  fieldDescriptionProperties,
+  fieldMessageProperties,
+} from "../data/component-properties";
 
 export default function InputPage() {
   return (
@@ -159,6 +168,36 @@ export default function InputPage() {
           </Field>
         </div>
       </Preview>
+
+      <PropertiesTable
+        properties={inputProperties}
+        note="Also supports native HTML input properties, except the numeric size attribute."
+      />
+
+      <PropertiesTable
+        title="Field Properties"
+        properties={fieldProperties}
+        note="Also supports native HTML div properties."
+      />
+
+      <PropertiesTable
+        title="FieldLabel Properties"
+        properties={fieldLabelProperties}
+        note="Also supports native HTML label properties."
+      />
+
+      <PropertiesTable
+        title="FieldDescription Properties"
+        properties={fieldDescriptionProperties}
+        note="Also supports native HTML paragraph properties."
+      />
+
+      <PropertiesTable
+        title="FieldMessage Properties"
+        properties={fieldMessageProperties}
+        note="Use aria-describedby on the input to associate validation messages."
+      />
+
     </article>
   );
 }

@@ -20,6 +20,14 @@ import type { DialogSize } from "@cold/syrax-ui";
 
 import Preview from "../components/Preview";
 
+import PropertiesTable from "../components/PropertiesTable";
+
+import {
+  dialogProperties,
+  dialogCloseProperties,
+  compositionProperties,
+} from "../data/component-properties";
+
 export default function DialogPage() {
   const [basicOpen, setBasicOpen] =
     useState(false);
@@ -547,6 +555,23 @@ export default function DialogPage() {
           </Button>
         </DialogFooter>
       </Dialog>
+      <PropertiesTable
+        properties={dialogProperties}
+        note="Also supports native HTML dialog properties. Use the controlled open property to manage visibility."
+      />
+
+      <PropertiesTable
+        title="Dialog Composition Properties"
+        properties={compositionProperties}
+        note="Shared by DialogHeader, DialogTitle, DialogDescription, DialogContent and DialogFooter."
+      />
+
+      <PropertiesTable
+        title="DialogClose Properties"
+        properties={dialogCloseProperties}
+        note="Also supports native HTML button properties, except type, which is always button."
+      />
+
     </article>
   );
 }

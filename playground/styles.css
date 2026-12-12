@@ -4,7 +4,10 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 14px;
 }
 
@@ -301,8 +304,6 @@ body {
     padding: 32px 20px;
   }
 }
-
-
 
 .brand {
   display: flex;
@@ -601,7 +602,6 @@ body {
   }
 }
 
-
 /* ========================================
    Documentation helpers
    ======================================== */
@@ -660,7 +660,6 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
-
 /* ========================================
    Dialog documentation
    ======================================== */
@@ -706,7 +705,6 @@ body {
   justify-content: center;
   gap: 12px;
 }
-
 
 /* ========================================
    DropdownMenu documentation
@@ -765,4 +763,228 @@ body {
 
   font-size: 13px;
   color: var(--syrax-muted-foreground);
+}
+
+/* ========================================
+   Properties documentation
+   ======================================== */
+
+.properties-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.properties-section h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.properties-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.properties-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.properties-table th,
+.properties-table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+
+  border-bottom: 1px solid var(--syrax-border);
+}
+
+.properties-table th {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--syrax-foreground);
+}
+
+.properties-table th:nth-child(1) {
+  width: 20%;
+}
+
+.properties-table th:nth-child(2) {
+  width: 28%;
+}
+
+.properties-table th:nth-child(3) {
+  width: 17%;
+}
+
+.properties-table th:nth-child(4) {
+  width: 35%;
+}
+
+.properties-table td {
+  line-height: 1.6;
+}
+
+.properties-table td code {
+  font-family: monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  color: var(--syrax-foreground);
+}
+
+.properties-table tbody tr:hover {
+  background: var(--syrax-muted);
+}
+
+.property-description {
+  color: var(--syrax-muted-foreground);
+}
+
+.property-required {
+  margin-left: 5px;
+  color: var(--syrax-destructive);
+  font-weight: 600;
+}
+
+.properties-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--syrax-muted-foreground);
+}
+
+@media (max-width: 768px) {
+  .properties-table {
+    min-width: 640px;
+  }
+
+  .properties-table th,
+  .properties-table td {
+    padding: 12px;
+  }
+}
+
+
+/* ========================================
+   Collapsible Sidebar
+   ======================================== */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-group-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 8px 10px;
+
+  border: 0;
+  border-radius: var(--syrax-radius);
+
+  background: transparent;
+  color: var(--syrax-muted-foreground);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.nav-group-trigger:hover {
+  background: var(--syrax-muted);
+  color: var(--syrax-foreground);
+}
+
+.nav-group-trigger:focus-visible {
+  outline: 2px solid var(--syrax-ring);
+  outline-offset: 2px;
+}
+
+.nav-group-chevron {
+  flex-shrink: 0;
+
+  opacity: 0.8;
+
+  transition: transform 150ms ease;
+}
+
+.nav-group-chevron.expanded {
+  transform: rotate(90deg);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Prevent flex styles from overriding
+   the native hidden attribute. */
+
+.nav-list[hidden] {
+  display: none;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nav-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.coming-soon {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--syrax-muted-foreground);
+}
+
+.sidebar-separator,
+.sidebar-footer {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-group-trigger,
+  .nav-group-chevron {
+    transition: none;
+  }
 }
