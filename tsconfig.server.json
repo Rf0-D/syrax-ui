@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "noEmitOnError": true,
+    "sourceMap": true,
+    "rootDir": "./src/tools/server",
+    "outDir": "./dist/server",
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "src/tools/server/**/*.ts",
+    "src/tools/server/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
