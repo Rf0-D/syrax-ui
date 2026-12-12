@@ -13,7 +13,8 @@ import CardPage from "./pages/CardPage";
 import DialogPage from "./pages/DialogPage";
 import DropdownMenuPage from "./pages/DropdownMenuPage";
 import SeverInfinityListWrapperPage from "./pages/tools/SeverInfinityListWrapperPage";
-import ServerRequestManagerPage from "./pages/tools/ServerRequestManagerPage";
+import ServerRequestManagerPage
+  from "./pages/tools/server-request-manager/OverviewPage";
 
 import { useNavigation } from "./navigation";
 
