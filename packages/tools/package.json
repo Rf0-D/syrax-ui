@@ -1,0 +1,7 @@
+{
+  "name": "@cold/syrax-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Native-first application tools and infrastructure."
+}

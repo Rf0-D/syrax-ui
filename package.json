@@ -1,24 +1,25 @@
 {
-  "name": "@cold/syrax-ui",
+  "name": "syrax-monorepo",
   "version": "0.1.0",
   "description": "Syrax UI - Native React component library",
-  "main": "./dist/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "typecheck": "tsc --noEmit",
-    "build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify",
-    "dev:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --watch",
-    "build:js": "tsup",
-    "dev:js": "tsup --watch --no-clean",
-    "build": "npm run typecheck && npm run build:js && npm run build:types && npm run build:server && npm run build:css",
-    "build:types": "tsc -p tsconfig.build.json",
-    "prepack": "npm run build",
+    "typecheck": "npm run typecheck:ui && npm run typecheck:server",
+    "build:css": "npm run build:css -w @cold/syrax-ui",
+    "dev:css": "npm run dev:css -w @cold/syrax-ui",
+    "build:js": "npm run build:js -w @cold/syrax-ui",
+    "dev:js": "npm run dev:js -w @cold/syrax-ui",
+    "build": "npm run build:ui && npm run typecheck:server && npm run build:server",
+    "build:types": "npm run build:types -w @cold/syrax-ui",
     "typecheck:playground": "tsc -p playground/tsconfig.json --noEmit",
     "dev": "vite",
     "predev": "npm run build",
     "build:playground": "npm run build && vite build",
     "preview": "vite preview",
-    "build:server": "tsc -p tsconfig.server.json"
+    "build:server": "tsc -p tsconfig.server.json",
+    "typecheck:ui": "npm run typecheck -w @cold/syrax-ui",
+    "typecheck:server": "tsc --noEmit",
+    "build:ui": "npm run build -w @cold/syrax-ui"
   },
   "keywords": [],
   "author": "",
@@ -37,39 +38,11 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   },
-  "peerDependencies": {
-    "next": "^16.0.0",
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./styles.css": "./dist/styles.css",
-    "./server": {
-      "types": "./dist/server/index.d.ts",
-      "import": "./dist/server/index.js"
-    }
-  },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
   "dependencies": {
     "server-only": "^0.0.1"
   },
-  "peerDependenciesMeta": {
-    "next": {
-      "optional": true
-    }
-  }
+  "workspaces": [
+    "packages/*"
+  ],
+  "private": true
 }
