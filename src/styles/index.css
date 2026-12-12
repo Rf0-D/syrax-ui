@@ -1,0 +1,12 @@
+@layer theme, utilities;
+
+@import "tailwindcss/theme.css" layer(theme) prefix(uix);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(uix) source(none);
+
+@source "../components";
+
+/* UIX Design Tokens */
+:root {
+  --uix-radius: 0.375rem;
+  --uix-transition-duration: 150ms;
+}
