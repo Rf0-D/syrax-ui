@@ -52,5 +52,25 @@
     --syrax-dialog-width-md: 32rem;
     --syrax-dialog-width-lg: 42rem;
     --syrax-dialog-width-xl: 56rem;
+
+    /* Dropdown Menu */
+
+    --syrax-dropdown-background: var(--syrax-background);
+
+    --syrax-dropdown-foreground: var(--syrax-foreground);
+
+    --syrax-dropdown-border: var(--syrax-border);
+
+    --syrax-dropdown-radius: calc(var(--syrax-radius) * 1.5);
+
+    --syrax-dropdown-item-radius: var(--syrax-radius);
+
+    --syrax-dropdown-hover: var(--syrax-muted);
+
+    --syrax-dropdown-shadow:
+      0 4px 6px rgb(0 0 0 / 0.05), 0 12px 24px rgb(0 0 0 / 0.12);
+
+    --syrax-dropdown-min-width: 12rem;
+    --syrax-dropdown-max-width: 20rem;
   }
 }
