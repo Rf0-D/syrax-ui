@@ -6,6 +6,11 @@ import App from "./App";
 import "@cold/syrax-ui/styles.css";
 import "./styles.css";
 import "./styles/documentation.css";
+import "@cold/syrax-ui/styles.css";
+
+import "./styles.css";
+import "./styles/documentation.css";
+import "./styles/navigation.css";
 
 const root = document.getElementById("root");
 

@@ -4,8 +4,8 @@ import {
   DocsSection,
   DocsCode,
   DocsCallout,
+  DocsPagination,
 } from "../../../components/documentation";
-
 /* ========================================
    Code examples
    ======================================== */
@@ -297,6 +297,16 @@ export default function OverviewPage() {
             </li>
           </ul>
         </DocsSection>
+        <DocsPagination
+          previous={{
+            title: "Tools Introduction",
+            href: "#/tools/introduction",
+          }}
+          next={{
+            title: "Quick Start",
+            href: "#/tools/server-request-manager/quick-start",
+          }}
+        />
       </DocsPage>
     </DocsLayout>
   );
