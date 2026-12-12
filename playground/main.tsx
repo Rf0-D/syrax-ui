@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 
 import App from "./App";
 
-import "@cold/uix/styles.css";
+import "@cold/syrax-ui/styles.css";
 import "./styles.css";
 
 const root = document.getElementById("root");

@@ -1,17 +1,12 @@
 import { ColdDragon } from "../icons";
+
+import type {
+  PlaygroundPage,
+} from "../navigation";
+
 interface SidebarProps {
-  currentPage:
-  | "introduction"
-  | "installation"
-  | "theming"
-  | "button";
-  onNavigate: (
-    page:
-      | "introduction"
-      | "installation"
-      | "theming"
-      | "button"
-  ) => void;
+  currentPage: PlaygroundPage;
+  onNavigate: (page: PlaygroundPage) => void;
 }
 
 const gettingStartedItems = [
@@ -33,16 +28,18 @@ export default function Sidebar({
 }: SidebarProps) {
   return (
     <aside className="sidebar">
-      <div className="brand">
+      <a href="#/" className="brand">
         <ColdDragon
           size={36}
+          className="brand-logo"
           aria-hidden="true"
           focusable="false"
-          className="brand-logo"
         />
-        <h2>UIX</h2>
+
+        <h2>Syrax UI</h2>
+
         <span>v0.1.0</span>
-      </div>
+      </a>
 
       <p className="brand-description">
         Native Component Library
@@ -50,7 +47,9 @@ export default function Sidebar({
 
       <nav className="sidebar-nav">
         <div className="nav-group">
-          <p className="nav-title">GETTING STARTED</p>
+          <p className="nav-title">
+            GETTING STARTED
+          </p>
 
           <div className="nav-list">
             {gettingStartedItems.map((item) => (
@@ -76,7 +75,9 @@ export default function Sidebar({
         </div>
 
         <div className="nav-group">
-          <p className="nav-title">COMPONENTS</p>
+          <p className="nav-title">
+            COMPONENTS
+          </p>
 
           <div className="nav-list">
             {componentItems.map((item) => {
@@ -85,11 +86,14 @@ export default function Sidebar({
                   <button
                     key={item.id}
                     type="button"
-                    disabled
                     className="nav-item"
+                    disabled
                   >
                     <span>{item.label}</span>
-                    <span className="coming-soon">Soon</span>
+
+                    <span className="coming-soon">
+                      Soon
+                    </span>
                   </button>
                 );
               }
@@ -120,7 +124,9 @@ export default function Sidebar({
 
       <div className="sidebar-separator" />
 
-      <footer className="sidebar-footer">@cold/uix</footer>
+      <footer className="sidebar-footer">
+        @cold/syrax-ui
+      </footer>
     </aside>
   );
 }

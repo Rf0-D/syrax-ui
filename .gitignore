@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+playground-dist/
 
 # TypeScript
 *.tsbuildinfo
@@ -28,6 +29,3 @@ Thumbs.db
 
 # NPM package archives
 *.tgz
-
-# vs code Settings
-*.vscode

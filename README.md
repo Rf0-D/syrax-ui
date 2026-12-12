@@ -1,1 +1,1 @@
-# UIX - React Component Library
+# Syrax UI - React Component Library

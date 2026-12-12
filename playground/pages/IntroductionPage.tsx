@@ -9,16 +9,16 @@ export default function IntroductionPage() {
         <h1>Introduction</h1>
 
         <p>
-          UIX is a native-first React component library
+          Syrax UI is a native-first React component library
           focused on simplicity, accessibility and
           visual customization through CSS variables.
         </p>
       </header>
 
       <section className="preview-section">
-        <h2>What is UIX?</h2>
+        <h2>What is Syrax UI?</h2>
         <p className="description">
-          UIX is designed to provide reusable React
+          Syrax UI is designed to provide reusable React
           components with minimal dependencies,
           predictable styling and a customizable design
           system.

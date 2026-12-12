@@ -2,31 +2,29 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 
 import Sidebar from "./components/Sidebar";
+
+import HomePage from "./pages/HomePage";
 import IntroductionPage from "./pages/IntroductionPage";
 import InstallationPage from "./pages/InstallationPage";
 import ThemingPage from "./pages/ThemingPage";
 import ButtonPage from "./pages/ButtonPage";
 
-type PlaygroundPage =
-  | "introduction"
-  | "installation"
-  | "theming"
-  | "button";
+import { useNavigation } from "./navigation";
 
 export default function App() {
-  const [currentPage, setCurrentPage] =
-    useState<PlaygroundPage>("button");
+  const { currentPage, navigate } = useNavigation();
 
   const [dark, setDark] = useState(false);
-  const [primary, setPrimary] = useState<string | null>(
-    null
-  );
+
+  const [primary, setPrimary] =
+    useState<string | null>(null);
 
   const themeStyles = primary
     ? ({
-        "--uix-primary": primary,
-        "--uix-primary-foreground": "#ffffff",
-        "--uix-primary-hover": `color-mix(in srgb, ${primary}, black 15%)`,
+        "--syrax-primary": primary,
+        "--syrax-primary-foreground": "#ffffff",
+        "--syrax-primary-hover":
+          `color-mix(in srgb, ${primary}, black 15%)`,
       } as CSSProperties)
     : undefined;
 
@@ -42,9 +40,15 @@ export default function App() {
         return <ThemingPage />;
 
       case "button":
-      default:
         return <ButtonPage />;
+
+      default:
+        return <IntroductionPage />;
     }
+  }
+
+  if (currentPage === "home") {
+    return <HomePage />;
   }
 
   return (
@@ -55,7 +59,7 @@ export default function App() {
     >
       <Sidebar
         currentPage={currentPage}
-        onNavigate={setCurrentPage}
+        onNavigate={navigate}
       />
 
       <main className="main">
@@ -70,10 +74,13 @@ export default function App() {
             <input
               id="primary-color"
               type="color"
-              value={primary ?? (dark ? "#fafafa" : "#18181b")}
-              onChange={(event) => {
-                setPrimary(event.target.value);
-              }}
+              value={
+                primary ??
+                (dark ? "#fafafa" : "#18181b")
+              }
+              onChange={(event) =>
+                setPrimary(event.target.value)
+              }
             />
 
             <button
@@ -87,7 +94,9 @@ export default function App() {
             <button
               type="button"
               className="control-button"
-              onClick={() => setDark((value) => !value)}
+              onClick={() =>
+                setDark((value) => !value)
+              }
             >
               {dark ? "Light" : "Dark"}
             </button>

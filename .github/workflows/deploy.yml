@@ -1,4 +1,4 @@
-name: Deploy UIX Documentation
+name: Deploy Syrax UI Documentation
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build UIX Playground
+      - name: Build Syrax UI Playground
         run: npm run build:playground
 
       - name: Configure GitHub Pages
@@ -53,6 +53,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Deploy UIX
+      - name: Deploy Syrax UI
         id: deployment
         uses: actions/deploy-pages@v4

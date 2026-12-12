@@ -4,18 +4,18 @@ import { fileURLToPath, URL } from "node:url";
 export default defineConfig({
   root: "playground",
 
-  base: "/uix/",
+  base: "/syrax-ui/",
 
   resolve: {
     alias: [
       {
-        find: /^@cold\/uix$/,
+        find: /^@cold\/syrax-ui$/,
         replacement: fileURLToPath(
           new URL("./dist/index.js", import.meta.url)
         ),
       },
       {
-        find: "@cold/uix/styles.css",
+        find: "@cold/syrax-ui/styles.css",
         replacement: fileURLToPath(
           new URL("./dist/styles.css", import.meta.url)
         ),

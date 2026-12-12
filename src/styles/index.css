@@ -1,7 +1,7 @@
 @layer theme, utilities;
 
-@import "tailwindcss/theme.css" layer(theme) prefix(uix);
-@import "tailwindcss/utilities.css" layer(utilities) prefix(uix) source(none);
+@import "tailwindcss/theme.css" layer(theme) prefix(syrax);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(syrax) source(none);
 
 @import "./tokens.css";
 

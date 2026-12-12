@@ -9,7 +9,7 @@ export default function ThemingPage() {
         <h1>Theming</h1>
 
         <p>
-          UIX components can be visually customized by
+          Syrax UI components can be visually customized by
           overriding CSS variables in your application.
         </p>
       </header>
@@ -19,17 +19,17 @@ export default function ThemingPage() {
 
         <pre className="code-block">
           <code>{`:root {
-  --uix-primary: #2563eb;
-  --uix-primary-foreground: #ffffff;
-  --uix-primary-hover: #1d4ed8;
+  --syrax-primary: #2563eb;
+  --syrax-primary-foreground: #ffffff;
+  --syrax-primary-hover: #1d4ed8;
 
-  --uix-secondary: #dbeafe;
-  --uix-secondary-foreground: #1e3a8a;
-  --uix-secondary-hover: #bfdbfe;
+  --syrax-secondary: #dbeafe;
+  --syrax-secondary-foreground: #1e3a8a;
+  --syrax-secondary-hover: #bfdbfe;
 
-  --uix-border: #cbd5e1;
-  --uix-ring: #60a5fa;
-  --uix-radius: 0.75rem;
+  --syrax-border: #cbd5e1;
+  --syrax-ring: #60a5fa;
+  --syrax-radius: 0.75rem;
 }`}</code>
         </pre>
       </section>
@@ -48,31 +48,31 @@ export default function ThemingPage() {
 
             <tbody>
               <tr>
-                <td>--uix-primary</td>
+                <td>--syrax-primary</td>
                 <td>Primary action background</td>
               </tr>
               <tr>
-                <td>--uix-primary-foreground</td>
+                <td>--syrax-primary-foreground</td>
                 <td>Primary action text color</td>
               </tr>
               <tr>
-                <td>--uix-primary-hover</td>
+                <td>--syrax-primary-hover</td>
                 <td>Primary action hover color</td>
               </tr>
               <tr>
-                <td>--uix-secondary</td>
+                <td>--syrax-secondary</td>
                 <td>Secondary action background</td>
               </tr>
               <tr>
-                <td>--uix-border</td>
+                <td>--syrax-border</td>
                 <td>Border color</td>
               </tr>
               <tr>
-                <td>--uix-ring</td>
+                <td>--syrax-ring</td>
                 <td>Focus ring color</td>
               </tr>
               <tr>
-                <td>--uix-radius</td>
+                <td>--syrax-radius</td>
                 <td>Border radius</td>
               </tr>
             </tbody>

@@ -11,69 +11,69 @@ import type {
 } from "./button.types.js";
 
 const baseClasses = cn(
-  "uix:inline-flex",
-  "uix:items-center",
-  "uix:justify-center",
-  "uix:gap-2",
-  "uix:box-border",
-  "uix:font-[inherit]",
-  "uix:font-medium",
-  "uix:rounded-(--uix-radius)",
-  "uix:border",
-  "uix:border-solid",
-  "uix:cursor-pointer",
-  "uix:transition-colors",
-  "uix:duration-(--uix-transition-duration)",
-  "uix:focus-visible:outline-solid",
-  "uix:focus-visible:outline-2",
-  "uix:focus-visible:outline-offset-2",
-  "uix:focus-visible:outline-(color:--uix-ring)",
-  "uix:disabled:opacity-50",
-  "uix:disabled:cursor-not-allowed",
-  "uix:motion-reduce:transition-none"
+  "syrax:inline-flex",
+  "syrax:items-center",
+  "syrax:justify-center",
+  "syrax:gap-2",
+  "syrax:box-border",
+  "syrax:font-[inherit]",
+  "syrax:font-medium",
+  "syrax:rounded-(--syrax-radius)",
+  "syrax:border",
+  "syrax:border-solid",
+  "syrax:cursor-pointer",
+  "syrax:transition-colors",
+  "syrax:duration-(--syrax-transition-duration)",
+  "syrax:focus-visible:outline-solid",
+  "syrax:focus-visible:outline-2",
+  "syrax:focus-visible:outline-offset-2",
+  "syrax:focus-visible:outline-(color:--syrax-ring)",
+  "syrax:disabled:opacity-50",
+  "syrax:disabled:cursor-not-allowed",
+  "syrax:motion-reduce:transition-none"
 );
 
 const variants: Record<ButtonVariant, string> = {
   primary: cn(
-    "uix:bg-(--uix-primary)",
-    "uix:text-(color:--uix-primary-foreground)",
-    "uix:border-transparent",
-    "uix:enabled:hover:bg-(--uix-primary-hover)"
+    "syrax:bg-(--syrax-primary)",
+    "syrax:text-(color:--syrax-primary-foreground)",
+    "syrax:border-transparent",
+    "syrax:enabled:hover:bg-(--syrax-primary-hover)"
   ),
 
   secondary: cn(
-    "uix:bg-(--uix-secondary)",
-    "uix:text-(color:--uix-secondary-foreground)",
-    "uix:border-transparent",
-    "uix:enabled:hover:bg-(--uix-secondary-hover)"
+    "syrax:bg-(--syrax-secondary)",
+    "syrax:text-(color:--syrax-secondary-foreground)",
+    "syrax:border-transparent",
+    "syrax:enabled:hover:bg-(--syrax-secondary-hover)"
   ),
 
   outline: cn(
-    "uix:bg-transparent",
-    "uix:text-(color:--uix-foreground)",
-    "uix:border-(color:--uix-border)",
-    "uix:enabled:hover:bg-(--uix-muted)"
+    "syrax:bg-transparent",
+    "syrax:text-(color:--syrax-foreground)",
+    "syrax:border-(color:--syrax-border)",
+    "syrax:enabled:hover:bg-(--syrax-muted)"
   ),
 
   ghost: cn(
-    "uix:bg-transparent",
-    "uix:text-(color:--uix-foreground)",
-    "uix:border-transparent",
-    "uix:enabled:hover:bg-(--uix-muted)"
+    "syrax:bg-transparent",
+    "syrax:text-(color:--syrax-foreground)",
+    "syrax:border-transparent",
+    "syrax:enabled:hover:bg-(--syrax-muted)"
   ),
 
   destructive: cn(
-    "uix:bg-(--uix-destructive)",
-    "uix:text-(color:--uix-destructive-foreground)",
-    "uix:border-transparent",
-    "uix:enabled:hover:bg-(--uix-destructive-hover)"
+    "syrax:bg-(--syrax-destructive)",
+    "syrax:text-(color:--syrax-destructive-foreground)",
+    "syrax:border-transparent",
+    "syrax:enabled:hover:bg-(--syrax-destructive-hover)"
   ),
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "uix:h-8 uix:px-3 uix:text-xs",
-  md: "uix:h-10 uix:px-4 uix:text-sm",
-  lg: "uix:h-12 uix:px-6 uix:text-base",
+  sm: "syrax:h-8 syrax:px-3 syrax:text-xs",
+  md: "syrax:h-10 syrax:px-4 syrax:text-sm",
+  lg: "syrax:h-12 syrax:px-6 syrax:text-base",
 };
 
 export const Button = forwardRef<
@@ -111,15 +111,15 @@ export const Button = forwardRef<
           <span
             aria-hidden="true"
             className={cn(
-              "uix:size-4",
-              "uix:shrink-0",
-              "uix:rounded-full",
-              "uix:border-2",
-              "uix:border-solid",
-              "uix:border-current",
-              "uix:border-t-transparent",
-              "uix:animate-spin",
-              "uix:motion-reduce:animate-none"
+              "syrax:size-4",
+              "syrax:shrink-0",
+              "syrax:rounded-full",
+              "syrax:border-2",
+              "syrax:border-solid",
+              "syrax:border-current",
+              "syrax:border-t-transparent",
+              "syrax:animate-spin",
+              "syrax:motion-reduce:animate-none"
             )}
           />
         )}
