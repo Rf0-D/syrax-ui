@@ -9,6 +9,7 @@ export const routes = {
   input: "/components/input",
   card: "/components/card",
   dialog: "/components/dialog",
+  dropdownMenu: "/components/dropdown-menu",
 } as const;
 
 

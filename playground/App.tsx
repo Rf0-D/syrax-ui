@@ -11,7 +11,7 @@ import ButtonPage from "./pages/ButtonPage";
 import InputPage from "./pages/InputPage";
 import CardPage from "./pages/CardPage";
 import DialogPage from "./pages/DialogPage";
-
+import DropdownMenuPage from "./pages/DropdownMenuPage";
 import { useNavigation } from "./navigation";
 
 export default function App() {
@@ -51,7 +51,8 @@ export default function App() {
         return <CardPage />;
       case "dialog":
         return <DialogPage />;
-
+      case "dropdownMenu":
+        return <DropdownMenuPage />;
       default:
         return <IntroductionPage />;
     }

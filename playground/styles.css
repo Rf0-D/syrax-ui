@@ -706,3 +706,63 @@ body {
   justify-content: center;
   gap: 12px;
 }
+
+
+/* ========================================
+   DropdownMenu documentation
+   ======================================== */
+
+.docs-dropdown-demo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 100px;
+}
+
+.docs-dropdown-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 16px;
+  padding: 24px 0;
+}
+
+.docs-dropdown-resource {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 24px;
+  padding: 20px;
+
+  width: 100%;
+  max-width: 420px;
+
+  border: 1px solid var(--syrax-border);
+  border-radius: var(--syrax-card-radius);
+}
+
+.docs-dropdown-resource strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.docs-dropdown-resource p {
+  margin: 6px 0 0;
+
+  font-size: 12px;
+  color: var(--syrax-muted-foreground);
+}
+
+.docs-dropdown-status {
+  padding: 16px;
+
+  border: 1px solid var(--syrax-border);
+  border-radius: var(--syrax-radius);
+
+  font-size: 13px;
+  color: var(--syrax-muted-foreground);
+}

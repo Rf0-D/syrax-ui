@@ -15,12 +15,21 @@ const gettingStartedItems = [
   { id: "theming", label: "Theming" },
 ] as const;
 
-const componentItems = [
-  { id: "button", label: "Button", available: true },
-  { id: "input", label: "Input", available: true },
-  { id: "card", label: "Card", available: true },
-  { id: "dialog", label: "Dialog", available: true },
-] as const;
+const componentItems: ReadonlyArray<{
+  id: PlaygroundPage;
+  label: string;
+  available: boolean;
+}> = [
+    { id: "button", label: "Button", available: true },
+    { id: "input", label: "Input", available: true },
+    { id: "card", label: "Card", available: true },
+    { id: "dialog", label: "Dialog", available: true },
+    {
+      id: "dropdownMenu",
+      label: "DropdownMenu",
+      available: true,
+    },
+  ];
 
 
 export default function Sidebar({
