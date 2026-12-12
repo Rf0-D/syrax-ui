@@ -28,3 +28,6 @@ Thumbs.db
 
 # NPM package archives
 *.tgz
+
+# vs code Settings
+*.vscode

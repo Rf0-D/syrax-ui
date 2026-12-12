@@ -9,10 +9,12 @@ export default defineConfig({
   dts: false,
   sourcemap: true,
   clean: true,
-  treeshake: true,
+  treeshake: false,
   splitting: false,
   minify: false,
-
+  banner: {
+    js: '"use client";',
+  },
   external: [
     "react",
     "react-dom",
