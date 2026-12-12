@@ -8,24 +8,26 @@ import IntroductionPage from "./pages/IntroductionPage";
 import InstallationPage from "./pages/InstallationPage";
 import ThemingPage from "./pages/ThemingPage";
 import ButtonPage from "./pages/ButtonPage";
+import InputPage from "./pages/InputPage";
+import CardPage from "./pages/CardPage";
 
 import { useNavigation } from "./navigation";
 
 export default function App() {
   const { currentPage, navigate } = useNavigation();
 
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
 
   const [primary, setPrimary] =
     useState<string | null>(null);
 
   const themeStyles = primary
     ? ({
-        "--syrax-primary": primary,
-        "--syrax-primary-foreground": "#ffffff",
-        "--syrax-primary-hover":
-          `color-mix(in srgb, ${primary}, black 15%)`,
-      } as CSSProperties)
+      "--syrax-primary": primary,
+      "--syrax-primary-foreground": "#ffffff",
+      "--syrax-primary-hover":
+        `color-mix(in srgb, ${primary}, black 15%)`,
+    } as CSSProperties)
     : undefined;
 
   function renderPage() {
@@ -41,6 +43,11 @@ export default function App() {
 
       case "button":
         return <ButtonPage />;
+      case "input":
+        return <InputPage />;
+
+      case "card":
+        return <CardPage />;
 
       default:
         return <IntroductionPage />;
