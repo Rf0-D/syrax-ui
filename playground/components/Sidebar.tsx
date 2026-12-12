@@ -1,9 +1,10 @@
+import { ColdDragon } from "../icons";
 interface SidebarProps {
   currentPage:
-    | "introduction"
-    | "installation"
-    | "theming"
-    | "button";
+  | "introduction"
+  | "installation"
+  | "theming"
+  | "button";
   onNavigate: (
     page:
       | "introduction"
@@ -33,6 +34,12 @@ export default function Sidebar({
   return (
     <aside className="sidebar">
       <div className="brand">
+        <ColdDragon
+          size={36}
+          aria-hidden="true"
+          focusable="false"
+          className="brand-logo"
+        />
         <h2>UIX</h2>
         <span>v0.1.0</span>
       </div>
