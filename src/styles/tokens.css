@@ -38,5 +38,19 @@
 
     --syrax-card-shadow:
       0 1px 2px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.08);
+
+    /* Dialog */
+    --syrax-dialog-background: var(--syrax-background);
+    --syrax-dialog-foreground: var(--syrax-foreground);
+    --syrax-dialog-border: var(--syrax-border);
+    --syrax-dialog-radius: calc(var(--syrax-radius) * 2);
+
+    --syrax-dialog-backdrop: rgb(0 0 0 / 0.65);
+    --syrax-dialog-shadow: 0 24px 64px rgb(0 0 0 / 0.25);
+
+    --syrax-dialog-width-sm: 24rem;
+    --syrax-dialog-width-md: 32rem;
+    --syrax-dialog-width-lg: 42rem;
+    --syrax-dialog-width-xl: 56rem;
   }
 }
