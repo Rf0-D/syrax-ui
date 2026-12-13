@@ -235,7 +235,7 @@ export async function ServerListContent<TData>({
     <div
       className={
         className ??
-        "syrax:flex syrax:flex-col"
+        "syrax-tools-list"
       }
     >
       {header?.(count)}

@@ -1,0 +1,51 @@
+:root {
+  --syrax-tools-foreground: #18181b;
+  --syrax-tools-muted: #f4f4f5;
+  --syrax-tools-muted-foreground: #6b7280;
+  --syrax-tools-border: #e5e7eb;
+  --syrax-tools-ring: #71717a;
+
+  --syrax-tools-font-size: 0.875rem;
+  --syrax-tools-line-height: 1.5;
+
+  --syrax-tools-radius: 0.5rem;
+
+  --syrax-tools-spacing-1: 0.25rem;
+  --syrax-tools-spacing-2: 0.5rem;
+  --syrax-tools-spacing-3: 0.75rem;
+  --syrax-tools-spacing-4: 1rem;
+  --syrax-tools-spacing-6: 1.5rem;
+  --syrax-tools-spacing-8: 2rem;
+
+  --syrax-tools-spinner-size: 1.25rem;
+  --syrax-tools-spinner-width: 2px;
+  --syrax-tools-spinner-duration: 800ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --syrax-tools-foreground: #fafafa;
+    --syrax-tools-muted: #27272a;
+    --syrax-tools-muted-foreground: #a1a1aa;
+    --syrax-tools-border: #3f3f46;
+    --syrax-tools-ring: #a1a1aa;
+  }
+}
+
+[data-theme="light"],
+.light {
+  --syrax-tools-foreground: #18181b;
+  --syrax-tools-muted: #f4f4f5;
+  --syrax-tools-muted-foreground: #6b7280;
+  --syrax-tools-border: #e5e7eb;
+  --syrax-tools-ring: #71717a;
+}
+
+[data-theme="dark"],
+.dark {
+  --syrax-tools-foreground: #fafafa;
+  --syrax-tools-muted: #27272a;
+  --syrax-tools-muted-foreground: #a1a1aa;
+  --syrax-tools-border: #3f3f46;
+  --syrax-tools-ring: #a1a1aa;
+}

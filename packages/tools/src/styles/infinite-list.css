@@ -1,0 +1,180 @@
+/* ========================================
+   List layout
+   ======================================== */
+
+.syrax-tools-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.syrax-tools-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--syrax-tools-spacing-4);
+  min-width: 0;
+}
+
+.syrax-tools-loading-region {
+  padding-block: var(--syrax-tools-spacing-6);
+}
+
+/* ========================================
+   Loading state
+   ======================================== */
+
+.syrax-tools-loading {
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  gap: var(--syrax-tools-spacing-3);
+  padding-block: var(--syrax-tools-spacing-6);
+
+  font-size: var(--syrax-tools-font-size);
+  line-height: var(--syrax-tools-line-height);
+
+  color: var(--syrax-tools-muted-foreground);
+}
+
+/* ========================================
+   Spinner
+   ======================================== */
+
+.syrax-tools-spinner {
+  box-sizing: border-box;
+
+  width: var(--syrax-tools-spinner-size);
+  height: var(--syrax-tools-spinner-size);
+
+  flex-shrink: 0;
+
+  border:
+    var(--syrax-tools-spinner-width)
+    solid currentColor;
+
+  border-top-color: transparent;
+  border-radius: 50%;
+
+  animation:
+    syrax-tools-spin
+    var(--syrax-tools-spinner-duration)
+    linear infinite;
+}
+
+@keyframes syrax-tools-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .syrax-tools-spinner {
+    animation: none;
+  }
+}
+
+/* ========================================
+   Messages
+   ======================================== */
+
+.syrax-tools-message {
+  margin: 0;
+
+  font-size: var(--syrax-tools-font-size);
+  line-height: var(--syrax-tools-line-height);
+}
+
+.syrax-tools-message-muted {
+  color: var(--syrax-tools-muted-foreground);
+}
+
+.syrax-tools-message-title {
+  font-weight: 600;
+}
+
+/* ========================================
+   Empty and error states
+   ======================================== */
+
+.syrax-tools-state {
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+
+  padding-block: var(--syrax-tools-spacing-8);
+}
+
+.syrax-tools-state-content {
+  text-align: center;
+}
+
+/* ========================================
+   Infinite scroll trigger
+   ======================================== */
+
+.syrax-tools-trigger {
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 3rem;
+
+  gap: var(--syrax-tools-spacing-3);
+  padding-block: var(--syrax-tools-spacing-6);
+}
+
+/* ========================================
+   Actions
+   ======================================== */
+
+.syrax-tools-action {
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    var(--syrax-tools-spacing-2)
+    var(--syrax-tools-spacing-4);
+
+  border:
+    1px solid var(--syrax-tools-border);
+
+  border-radius: var(--syrax-tools-radius);
+
+  background: transparent;
+  color: var(--syrax-tools-foreground);
+
+  font: inherit;
+  font-size: var(--syrax-tools-font-size);
+  line-height: var(--syrax-tools-line-height);
+
+  cursor: pointer;
+}
+
+.syrax-tools-action:hover:not(:disabled) {
+  background: var(--syrax-tools-muted);
+}
+
+.syrax-tools-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.syrax-tools-action:focus-visible {
+  outline: 2px solid var(--syrax-tools-ring);
+  outline-offset: 2px;
+}

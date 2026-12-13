@@ -146,7 +146,7 @@ export function ServerListAccumulator({
 
   return (
     <div
-      className="syrax:flex syrax:flex-col"
+      className="syrax-tools-list"
       data-page={page}
       data-loaded-count={loadedCount}
       data-total-count={count}
@@ -155,7 +155,7 @@ export function ServerListAccumulator({
         <div
           className={
             listClassName ??
-            "syrax:flex syrax:flex-col syrax:gap-4"
+            "syrax-tools-list-items"
           }
         >
           {orderedPages.map(
@@ -167,11 +167,11 @@ export function ServerListAccumulator({
           )}
         </div>
       ) : (
-        <div className="syrax:py-6">
+        <div className="syrax-tools-loading-region">
           {noDataMessage !== undefined
             ? noDataMessage
             : (
-              <p className="syrax:text-sm syrax:text-(color:--syrax-muted-foreground)">
+              <p className="syrax-tools-message syrax-tools-message-muted">
                 No data available.
               </p>
             )}
@@ -197,22 +197,17 @@ export function ServerListAccumulator({
       ) : (
         hasContent && (
           <div
-            className={[
-              "syrax:flex",
-              "syrax:w-full",
-              "syrax:justify-center",
-              "syrax:py-8",
-            ].join(" ")}
+            className="syrax-tools-state"
           >
             {endMessage !== undefined
               ? endMessage
               : (
-                <div className="syrax:text-center">
-                  <p className="syrax:text-sm syrax:font-semibold">
+                <div className="syrax-tools-state-content">
+                  <p className="syrax-tools-message syrax-tools-message-title">
                     You're all caught up!
                   </p>
 
-                  <p className="syrax:text-sm syrax:text-(color:--syrax-muted-foreground)">
+                  <p className="syrax-tools-message syrax-tools-message-muted">
                     No more content to display.
                   </p>
                 </div>
