@@ -1,7 +1,7 @@
 import "server-only";
 
 import type {
-  SeverInfinityListWrapperProps,
+  SeverInfinityListProps,
   ServerListFetcherOptions,
 } from "./server-list.types.js";
 
@@ -67,7 +67,7 @@ export async function ServerListContent<TData>({
 
   loadMoreLabel = "Load more",
   retryLabel = "Retry",
-}: SeverInfinityListWrapperProps<TData>) {
+}: SeverInfinityListProps<TData>) {
 
   /* ========================================
      Pagination configuration
@@ -235,7 +235,7 @@ export async function ServerListContent<TData>({
     <div
       className={
         className ??
-        "syrax:flex syrax:flex-col"
+        "syrax-tools-list"
       }
     >
       {header?.(count)}

@@ -154,12 +154,12 @@ export const navigationConfig = [
           {
             type: "group",
             id: "server-infinity-list",
-            label: "SeverInfinityListWrapper",
+            label: "SeverInfinityList",
 
             children: [
               {
                 type: "page",
-                id: "severInfinityListWrapper",
+                id: "severInfinityList",
                 label: "Overview",
               },
               {

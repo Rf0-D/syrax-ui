@@ -1,6 +1,6 @@
 import type {
   ServerListResponse,
-} from "../sever-infinity-list-wrapper/server-list.types.js";
+} from "../sever-infinity-list/server-list.types.js";
 
 export interface DjangoPaginationResponse<TData> {
   count: number;

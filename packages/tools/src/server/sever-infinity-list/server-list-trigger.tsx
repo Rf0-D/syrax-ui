@@ -228,16 +228,7 @@ export function ServerListInfiniteTrigger({
     <div
       ref={triggerRef}
       aria-busy={isPending}
-      className={[
-        "syrax:flex",
-        "syrax:w-full",
-        "syrax:min-h-12",
-        "syrax:flex-col",
-        "syrax:items-center",
-        "syrax:justify-center",
-        "syrax:gap-3",
-        "syrax:py-6",
-      ].join(" ")}
+      className="syrax-tools-trigger"
     >
       {isPending ? (
         loadingMore !== undefined
@@ -247,21 +238,7 @@ export function ServerListInfiniteTrigger({
         <button
           type="button"
           onClick={loadNextPage}
-          className={[
-            "syrax:cursor-pointer",
-            "syrax:rounded-(--syrax-radius)",
-            "syrax:border",
-            "syrax:border-solid",
-            "syrax:border-(color:--syrax-border)",
-            "syrax:bg-transparent",
-            "syrax:px-4",
-            "syrax:py-2",
-            "syrax:text-sm",
-            "syrax:text-(color:--syrax-foreground)",
-            "syrax:hover:bg-(--syrax-muted)",
-            "syrax:focus-visible:outline-2",
-            "syrax:focus-visible:outline-(color:--syrax-ring)",
-          ].join(" ")}
+          className="syrax-tools-action"
         >
           {failed
             ? retryLabel

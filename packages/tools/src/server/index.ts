@@ -10,7 +10,7 @@ export * from "./request-manager/index.js";
    Server wrappers
    ======================================== */
 
-export * from "./sever-infinity-list-wrapper/index.js";
+export * from "./sever-infinity-list/index.js";
 
 /* ========================================
    Pagination adapters

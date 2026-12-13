@@ -10,8 +10,8 @@ import {
 const serverImportExample = `import {
   createServerRequestManager,
   configureServerRequests,
-  SeverInfinityListWrapper,
-} from "@cold/syrax-ui/server";`;
+  SeverInfinityList,
+} from "@cold/syrax-tools/server";`;
 
 const componentImportExample = `import {
   Button,
@@ -100,7 +100,7 @@ export default function IntroductionPage() {
             </a>
           </p>
 
-          <h3>SeverInfinityListWrapper</h3>
+          <h3>SeverInfinityList</h3>
 
           <p>
             A server-first infinite list that
@@ -110,8 +110,8 @@ export default function IntroductionPage() {
           </p>
 
           <p>
-            <a href="#/tools/sever-infinity-list-wrapper">
-              Read SeverInfinityListWrapper documentation
+            <a href="#/tools/sever-infinity-list">
+              Read SeverInfinityList documentation
             </a>
           </p>
         </DocsSection>

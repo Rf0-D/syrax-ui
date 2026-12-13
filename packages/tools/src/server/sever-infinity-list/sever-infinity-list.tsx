@@ -3,7 +3,7 @@ import "server-only";
 import { Suspense } from "react";
 
 import type {
-  SeverInfinityListWrapperProps,
+  SeverInfinityListProps,
 } from "./server-list.types.js";
 
 import {
@@ -20,13 +20,13 @@ import {
 } from "./server-list.utils.js";
 
 /* ========================================
-   SeverInfinityListWrapper
+   SeverInfinityList
    ======================================== */
 
-export function SeverInfinityListWrapper<TData>({
+export function SeverInfinityList<TData>({
   fallback,
   ...props
-}: SeverInfinityListWrapperProps<TData>) {
+}: SeverInfinityListProps<TData>) {
   const boundaryKey = createListKey({
     endpoint: props.endpoint,
     host: props.host,

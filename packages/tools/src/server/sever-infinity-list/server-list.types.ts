@@ -69,7 +69,7 @@ export type ServerListRenderer<TData> = (
    Public Wrapper properties
    ======================================== */
 
-export interface SeverInfinityListWrapperProps<TData> {
+export interface SeverInfinityListProps<TData> {
   /* Request configuration */
 
   endpoint: string;

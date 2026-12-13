@@ -21,7 +21,7 @@ const configExample = `import "server-only";
 
 import {
   configureServerRequests,
-} from "@cold/syrax-ui/server";
+} from "@cold/syrax-tools/server";
 
 const baseURL = process.env.BACKEND_URL;
 
@@ -89,8 +89,8 @@ const cacheExample = `const response =
   );`;
 
 const wrapperExample = `import {
-  SeverInfinityListWrapper,
-} from "@cold/syrax-ui/server";
+  SeverInfinityList,
+} from "@cold/syrax-tools/server";
 
 import {
   serverRequests,
@@ -111,7 +111,7 @@ export default async function Page({
   searchParams,
 }: PageProps) {
   return (
-    <SeverInfinityListWrapper<Publication>
+    <SeverInfinityList<Publication>
       endpoint="/publications/"
       requestManager={serverRequests}
       params={await searchParams}
@@ -265,7 +265,7 @@ export default function QuickStartPage() {
         >
           <p>
             The same manager can be reused
-            by SeverInfinityListWrapper
+            by SeverInfinityList
             to retrieve paginated records.
           </p>
 
