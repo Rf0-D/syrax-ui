@@ -14,13 +14,14 @@
     "typecheck:playground": "tsc -p playground/tsconfig.json --noEmit",
     "dev": "vite",
     "predev": "npm run build",
-    "build:playground": "npm run build && vite build",
+    "build:playground": "npm run build && npm run build:website",
     "preview": "vite preview",
     "build:server": "npm run build:server -w @cold/syrax-tools",
     "typecheck:ui": "npm run typecheck -w @cold/syrax-ui",
     "build:ui": "npm run build -w @cold/syrax-ui",
     "typecheck:tools": "npm run typecheck -w @cold/syrax-tools",
-    "build:tools": "npm run build -w @cold/syrax-tools"
+    "build:tools": "npm run build -w @cold/syrax-tools",
+    "build:website": "vite build"
   },
   "keywords": [],
   "author": "",
