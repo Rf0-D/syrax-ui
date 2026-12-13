@@ -25,14 +25,14 @@ const exportsExample = `import {
   getServerRequestManager,
   ServerRequestError,
   ServerRequestAuthError,
-} from "@cold/syrax-ui/server";
+} from "@cold/syrax-tools/server";
 
 import type {
   ServerRequestManager,
   ServerRequestConfig,
   ServerRequestOptions,
   ServerRequestResponse,
-} from "@cold/syrax-ui/server";`;
+} from "@cold/syrax-tools/server";`;
 
 export default function ApiReferencePage() {
   return (
@@ -158,8 +158,8 @@ export default function ApiReferencePage() {
             href: "#/tools/server-request-manager/quick-start",
           }}
           next={{
-            title: "SeverInfinityListWrapper",
-            href: "#/tools/sever-infinity-list-wrapper",
+            title: "SeverInfinityList",
+            href: "#/tools/sever-infinity-list",
           }}
         />
       </DocsPage>

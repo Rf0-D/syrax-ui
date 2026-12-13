@@ -3,20 +3,38 @@ import type { CSSProperties } from "react";
 
 import Sidebar from "./components/Sidebar";
 
+import { useNavigation } from "./navigation";
+
+/* ========================================
+   Getting Started
+   ======================================== */
+
 import HomePage from "./pages/HomePage";
 import IntroductionPage from "./pages/IntroductionPage";
 import InstallationPage from "./pages/InstallationPage";
 import ThemingPage from "./pages/ThemingPage";
+
+/* ========================================
+   UI Components
+   ======================================== */
+
 import ButtonPage from "./pages/ButtonPage";
 import InputPage from "./pages/InputPage";
 import CardPage from "./pages/CardPage";
 import DialogPage from "./pages/DialogPage";
 import DropdownMenuPage from "./pages/DropdownMenuPage";
-import SeverInfinityListWrapperPage from "./pages/tools/SeverInfinityListWrapperPage";
-import ServerRequestManagerPage
-  from "./pages/tools/server-request-manager/OverviewPage";
+
+/* ========================================
+   Tools
+   ======================================== */
+
 import ToolsIntroductionPage
   from "./pages/tools/IntroductionPage";
+
+/* ServerRequestManager */
+
+import ServerRequestManagerPage
+  from "./pages/tools/server-request-manager/OverviewPage";
 
 import ServerRequestManagerQuickStartPage
   from "./pages/tools/server-request-manager/QuickStartPage";
@@ -24,28 +42,45 @@ import ServerRequestManagerQuickStartPage
 import ServerRequestManagerApiReferencePage
   from "./pages/tools/server-request-manager/ApiReferencePage";
 
+/* SeverInfinityList */
 
-import { useNavigation } from "./navigation";
+import SeverInfinityListPage
+  from "./pages/tools/SeverInfinityListPage";
+
+/* ========================================
+   Application
+   ======================================== */
 
 export default function App() {
-  const { currentPage, navigate } = useNavigation();
+  const { currentPage, navigate } =
+    useNavigation();
 
   const [dark, setDark] = useState(true);
 
   const [primary, setPrimary] =
     useState<string | null>(null);
 
+  /* ========================================
+     Theme configuration
+     ======================================== */
+
   const themeStyles = primary
     ? ({
-      "--syrax-primary": primary,
-      "--syrax-primary-foreground": "#ffffff",
-      "--syrax-primary-hover":
-        `color-mix(in srgb, ${primary}, black 15%)`,
-    } as CSSProperties)
+        "--syrax-primary": primary,
+        "--syrax-primary-foreground": "#ffffff",
+        "--syrax-primary-hover":
+          `color-mix(in srgb, ${primary}, black 15%)`,
+      } as CSSProperties)
     : undefined;
+
+  /* ========================================
+     Page rendering
+     ======================================== */
 
   function renderPage() {
     switch (currentPage) {
+      /* Getting Started */
+
       case "introduction":
         return <IntroductionPage />;
 
@@ -55,23 +90,29 @@ export default function App() {
       case "theming":
         return <ThemingPage />;
 
+      /* UI Components */
+
       case "button":
         return <ButtonPage />;
+
       case "input":
         return <InputPage />;
 
       case "card":
         return <CardPage />;
+
       case "dialog":
         return <DialogPage />;
+
       case "dropdownMenu":
         return <DropdownMenuPage />;
-      case "severInfinityListWrapper":
-        return <SeverInfinityListWrapperPage />;
-      case "serverRequestManager":
-        return <ServerRequestManagerPage />;
+
+      /* Tools */
+
       case "toolsIntroduction":
         return <ToolsIntroductionPage />;
+
+      /* ServerRequestManager */
 
       case "serverRequestManager":
         return <ServerRequestManagerPage />;
@@ -82,16 +123,27 @@ export default function App() {
       case "serverRequestManagerApiReference":
         return <ServerRequestManagerApiReferencePage />;
 
-      case "severInfinityListWrapper":
-        return <SeverInfinityListWrapperPage />;
+      /* SeverInfinityList */
+
+      case "severInfinityList":
+        return <SeverInfinityListPage />;
+
       default:
         return <IntroductionPage />;
     }
   }
 
+  /* ========================================
+     Home
+     ======================================== */
+
   if (currentPage === "home") {
     return <HomePage />;
   }
+
+  /* ========================================
+     Documentation layout
+     ======================================== */
 
   return (
     <div

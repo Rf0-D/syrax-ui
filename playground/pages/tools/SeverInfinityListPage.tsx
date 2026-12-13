@@ -18,7 +18,7 @@ import Preview from "../../components/Preview";
 import PropertiesTable from "../../components/PropertiesTable";
 
 import {
-  severInfinityListWrapperProperties,
+  severInfinityListProperties,
 } from "../../data/component-properties";
 
 /* ========================================
@@ -39,7 +39,7 @@ const publications = Array.from(
    Documentation
    ======================================== */
 
-export default function SeverInfinityListWrapperPage() {
+export default function SeverInfinityListPage() {
   const [page, setPage] = useState(1);
 
   const [pageSize, setPageSize] =
@@ -177,10 +177,10 @@ export default function SeverInfinityListWrapperPage() {
     <article className="documentation">
       <header className="page-header">
         <span className="breadcrumb">
-          Tools / SeverInfinityListWrapper
+          Tools / SeverInfinityList
         </span>
 
-        <h1>SeverInfinityListWrapper</h1>
+        <h1>SeverInfinityList</h1>
 
         <p>
           Server-first infinite lists for Next.js
@@ -207,10 +207,10 @@ export default function SeverInfinityListWrapperPage() {
         title="Infinite scroll"
         description="Scroll to the bottom of the list to automatically load the next page."
         code={`import {
-  SeverInfinityListWrapper,
-} from "@cold/syrax-ui/server";
+  SeverInfinityList,
+} from "@cold/syrax-tools/server";
 
-<SeverInfinityListWrapper
+<SeverInfinityList
   params={searchParams}
   pageSize={5}
   fetcher={getPublications}
@@ -364,7 +364,7 @@ export default function SeverInfinityListWrapperPage() {
 
       <PropertiesTable
         properties={
-          severInfinityListWrapperProperties
+          severInfinityListProperties
         }
         note="The fetcher, item renderer and header renderer execute on the server. Authentication and cache policies are managed by the consuming application."
       />

@@ -22,8 +22,8 @@ export const routes = {
   serverRequestManagerApiReference:
     "/tools/server-request-manager/api-reference",
 
-  severInfinityListWrapper:
-    "/tools/sever-infinity-list-wrapper",
+  severInfinityList:
+    "/tools/sever-infinity-list",
 } as const;
 
 

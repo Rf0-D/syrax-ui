@@ -3,15 +3,15 @@
    ======================================== */
 
 export {
-  SeverInfinityListWrapper,
-} from "./sever-infinity-list-wrapper.js";
+  SeverInfinityList,
+} from "./sever-infinity-list.js";
 
 /* ========================================
    Types
    ======================================== */
 
 export type {
-  SeverInfinityListWrapperProps,
+  SeverInfinityListProps,
   ServerListParams,
   ServerListResponse,
   ServerListResponseAdapter,

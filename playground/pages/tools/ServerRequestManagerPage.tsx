@@ -51,7 +51,7 @@ const configurationExample = `import "server-only";
 
 import {
   createServerRequestManager,
-} from "@cold/syrax-ui/server";
+} from "@cold/syrax-tools/server";
 
 export const serverRequests =
   createServerRequestManager({
@@ -120,7 +120,7 @@ await serverRequests.post(
 
 const errorExample = `import {
   ServerRequestError,
-} from "@cold/syrax-ui/server";
+} from "@cold/syrax-tools/server";
 
 try {
   await serverRequests.get("/resource/");

@@ -16,7 +16,7 @@ const configurationCode = `import "server-only";
 
 import {
   configureServerRequests,
-} from "@cold/syrax-ui/server";
+} from "@cold/syrax-tools/server";
 
 export const serverRequests =
   configureServerRequests({
@@ -47,7 +47,7 @@ const cacheCode = `await serverRequests.get(
   }
 );`;
 
-const wrapperCode = `<SeverInfinityListWrapper<Publication>
+const wrapperCode = `<SeverInfinityList<Publication>
   endpoint="/publications/"
   requestManager={serverRequests}
   params={await searchParams}
@@ -255,7 +255,7 @@ export default function OverviewPage() {
           <p>
             ServerRequestManager is also the
             HTTP infrastructure used internally
-            by SeverInfinityListWrapper.
+            by SeverInfinityList.
           </p>
 
           <DocsCode

@@ -407,7 +407,7 @@ export const dialogCloseProperties = [
 ] as const satisfies readonly PropertyDefinition[];
 
 
-export const severInfinityListWrapperProperties = [
+export const severInfinityListProperties = [
   {
     name: "endpoint",
     type: "string",

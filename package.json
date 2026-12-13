@@ -4,22 +4,23 @@
   "description": "Syrax UI - Native React component library",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "typecheck": "npm run typecheck:ui && npm run typecheck:server",
+    "typecheck": "npm run typecheck:ui && npm run typecheck:tools",
     "build:css": "npm run build:css -w @cold/syrax-ui",
     "dev:css": "npm run dev:css -w @cold/syrax-ui",
     "build:js": "npm run build:js -w @cold/syrax-ui",
     "dev:js": "npm run dev:js -w @cold/syrax-ui",
-    "build": "npm run build:ui && npm run typecheck:server && npm run build:server",
+    "build": "npm run build:ui && npm run build:tools",
     "build:types": "npm run build:types -w @cold/syrax-ui",
     "typecheck:playground": "tsc -p playground/tsconfig.json --noEmit",
     "dev": "vite",
     "predev": "npm run build",
     "build:playground": "npm run build && vite build",
     "preview": "vite preview",
-    "build:server": "tsc -p tsconfig.server.json",
+    "build:server": "npm run build:server -w @cold/syrax-tools",
     "typecheck:ui": "npm run typecheck -w @cold/syrax-ui",
-    "typecheck:server": "tsc --noEmit",
-    "build:ui": "npm run build -w @cold/syrax-ui"
+    "build:ui": "npm run build -w @cold/syrax-ui",
+    "typecheck:tools": "npm run typecheck -w @cold/syrax-tools",
+    "build:tools": "npm run build -w @cold/syrax-tools"
   },
   "keywords": [],
   "author": "",
@@ -39,6 +40,7 @@
     "vite": "^8.4.2"
   },
   "dependencies": {
+    "@cold/syrax-tools": "^0.1.0",
     "server-only": "^0.0.1"
   },
   "workspaces": [
