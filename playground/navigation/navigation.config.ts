@@ -26,8 +26,18 @@ export const navigationConfig = [
       },
       {
         type: "page",
+        id: "styling",
+        label: "Styling",
+      },
+      {
+        type: "page",
         id: "theming",
         label: "Theming",
+      },
+      {
+        type: "page",
+        id: "customization",
+        label: "Customization",
       },
     ],
   },

@@ -1,2 +1,4 @@
-@import "./tokens.css";
-@import "./infinite-list.css";
+@layer syrax-tools-theme, syrax-tools-components;
+
+@import "./tokens.css" layer(syrax-tools-theme);
+@import "./infinite-list.css" layer(syrax-tools-components);

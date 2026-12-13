@@ -1,7 +1,7 @@
-@layer theme, utilities;
+@layer syrax-ui-theme, syrax-ui-components;
 
-@import "tailwindcss/theme.css" layer(theme) prefix(syrax);
-@import "tailwindcss/utilities.css" layer(utilities) prefix(syrax) source(none);
+@import "tailwindcss/theme.css" layer(syrax-ui-theme) prefix(syrax);
+@import "tailwindcss/utilities.css" layer(syrax-ui-components) prefix(syrax) source(none);
 
 @import "./tokens.css";
 

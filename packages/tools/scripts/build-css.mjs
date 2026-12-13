@@ -14,32 +14,45 @@ const outputDirectory = new URL(
   import.meta.url
 );
 
-const files = [
-  "tokens.css",
-  "infinite-list.css",
+const layers = [
+  {
+    name: "syrax-tools-theme",
+    filename: "tokens.css",
+  },
+  {
+    name: "syrax-tools-components",
+    filename: "infinite-list.css",
+  },
 ];
 
 const contents = await Promise.all(
-  files.map((filename) =>
-    readFile(
+  layers.map(async ({ name, filename }) => {
+    const content = await readFile(
       new URL(filename, sourceDirectory),
       "utf8"
-    )
-  )
+    );
+
+    return `@layer ${name} {\n${content.trim()}\n}`;
+  })
 );
 
 await mkdir(outputDirectory, {
   recursive: true,
 });
 
+const layerOrder = layers
+  .map(({ name }) => name)
+  .join(", ");
+
 const css = [
   "/* Syrax Tools - Native styles */",
+  `@layer ${layerOrder};`,
   ...contents,
 ].join("\n\n");
 
 await writeFile(
   new URL("styles.css", outputDirectory),
-  css,
+  `${css}\n`,
   "utf8"
 );
 

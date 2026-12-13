@@ -12,7 +12,9 @@ import { useNavigation } from "./navigation";
 import HomePage from "./pages/HomePage";
 import IntroductionPage from "./pages/IntroductionPage";
 import InstallationPage from "./pages/InstallationPage";
+import StylingPage from "./pages/StylingPage";
 import ThemingPage from "./pages/ThemingPage";
+import CustomizationPage from "./pages/CustomizationPage";
 
 /* ========================================
    UI Components
@@ -87,8 +89,14 @@ export default function App() {
       case "installation":
         return <InstallationPage />;
 
+      case "styling":
+        return <StylingPage />;
+
       case "theming":
         return <ThemingPage />;
+
+      case "customization":
+        return <CustomizationPage />;
 
       /* UI Components */
 

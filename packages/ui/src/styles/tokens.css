@@ -1,4 +1,4 @@
-@layer theme {
+@layer syrax-ui-theme {
   :root {
     /* Primary */
     --syrax-primary: #18181b;
