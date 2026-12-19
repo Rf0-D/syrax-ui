@@ -8,6 +8,9 @@ import type {
   DocsCodeProps,
 } from "./documentation.types";
 
+import { useLanguage } from "../../i18n";
+import HighlightedCode from "./HighlightedCode";
+
 type CopyStatus =
   | "idle"
   | "copied"
@@ -18,6 +21,8 @@ export default function DocsCode({
   language = "typescript",
   filename,
 }: DocsCodeProps) {
+  const { t } = useLanguage();
+
   const [status, setStatus] =
     useState<CopyStatus>("idle");
 
@@ -73,7 +78,7 @@ export default function DocsCode({
           type="button"
           className="docs-code-copy"
           onClick={copyCode}
-          aria-label="Copy code"
+          aria-label={t("docs.copyCode")}
         >
           {status === "copied" ? (
             <svg
@@ -115,20 +120,19 @@ export default function DocsCode({
 
           <span aria-live="polite">
             {status === "copied"
-              ? "Copied"
+              ? t("docs.copied")
               : status === "error"
-                ? "Copy failed"
-                : "Copy"}
+                ? t("docs.copyFailed")
+                : t("docs.copy")}
           </span>
         </button>
       </div>
 
       <pre tabIndex={0}>
-        <code
-          className={`language-${language}`}
-        >
-          {code}
-        </code>
+        <HighlightedCode
+          code={code}
+          language={language}
+        />
       </pre>
     </div>
   );

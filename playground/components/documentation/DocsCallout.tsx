@@ -3,15 +3,7 @@ import type {
   DocsCalloutVariant,
 } from "./documentation.types";
 
-const defaultTitles: Record<
-  DocsCalloutVariant,
-  string
-> = {
-  info: "Information",
-  tip: "Tip",
-  warning: "Warning",
-  danger: "Important",
-};
+import { useLanguage } from "../../i18n";
 
 function CalloutIcon({
   variant,
@@ -71,6 +63,18 @@ export default function DocsCallout({
   title,
   children,
 }: DocsCalloutProps) {
+  const { t } = useLanguage();
+
+  const defaultTitles: Record<
+    DocsCalloutVariant,
+    string
+  > = {
+    info: t("docs.information"),
+    tip: t("docs.tip"),
+    warning: t("docs.warning"),
+    danger: t("docs.important"),
+  };
+
   return (
     <aside
       className="docs-callout"

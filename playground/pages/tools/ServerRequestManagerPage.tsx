@@ -14,6 +14,7 @@ import {
 
 import Preview from "../../components/Preview";
 import PropertiesTable from "../../components/PropertiesTable";
+import { HighlightedCode } from "../../components/documentation";
 
 import {
   serverRequestConfigProperties,
@@ -334,14 +335,17 @@ function RequestBuilder() {
           Effective request configuration
         </span>
 
-        <pre>
-          {`fetch(baseURL + ${JSON.stringify(
-            endpoint
-          )}, ${JSON.stringify(
-            configuration,
-            null,
-            2
-          )});`}
+        <pre className="code-block" tabIndex={0}>
+          <HighlightedCode
+            code={`fetch(baseURL + ${JSON.stringify(
+              endpoint
+            )}, ${JSON.stringify(
+              configuration,
+              null,
+              2
+            )});`}
+            language="javascript"
+          />
         </pre>
       </div>
 
@@ -407,8 +411,11 @@ function RequestExample({
 
       <p>{description}</p>
 
-      <pre>
-        <code>{code}</code>
+      <pre className="code-block" tabIndex={0}>
+        <HighlightedCode
+          code={code}
+          language="typescript"
+        />
       </pre>
     </section>
   );

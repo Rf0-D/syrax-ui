@@ -1,3 +1,5 @@
+import { LegacyCodeBlock } from "../components/documentation";
+
 export default function InstallationPage() {
   return (
     <article className="documentation">
@@ -38,9 +40,10 @@ export default function InstallationPage() {
           components and its design system.
         </p>
 
-        <pre className="code-block">
-          <code>npm install @cold/syrax-ui</code>
-        </pre>
+        <LegacyCodeBlock
+          code="npm install @cold/syrax-ui"
+          language="bash"
+        />
       </section>
 
       <section className="preview-section">
@@ -51,19 +54,19 @@ export default function InstallationPage() {
           utilities and supported server-side functionality.
         </p>
 
-        <pre className="code-block">
-          <code>npm install @cold/syrax-tools</code>
-        </pre>
+        <LegacyCodeBlock
+          code="npm install @cold/syrax-tools"
+          language="bash"
+        />
       </section>
 
       <section className="preview-section">
         <h2>Install both packages</h2>
 
-        <pre className="code-block">
-          <code>
-            npm install @cold/syrax-ui @cold/syrax-tools
-          </code>
-        </pre>
+        <LegacyCodeBlock
+          code="npm install @cold/syrax-ui @cold/syrax-tools"
+          language="bash"
+        />
 
         <p className="description">
           Neither package requires the other.
@@ -79,10 +82,11 @@ export default function InstallationPage() {
           do not require repeated stylesheet imports.
         </p>
 
-        <pre className="code-block">
-          <code>{`import "@cold/syrax-ui/styles.css";
-import "@cold/syrax-tools/styles.css";`}</code>
-        </pre>
+        <LegacyCodeBlock
+          code={`import "@cold/syrax-ui/styles.css";
+import "@cold/syrax-tools/styles.css";`}
+          language="typescript"
+        />
 
         <p className="description">
           Only import the stylesheets required by your
@@ -100,14 +104,15 @@ import "@cold/syrax-tools/styles.css";`}</code>
           point, typically src/main.tsx.
         </p>
 
-        <pre className="code-block">
-          <code>{`// src/main.tsx
+        <LegacyCodeBlock
+          code={`// src/main.tsx
 
 import "@cold/syrax-ui/styles.css";
 import "@cold/syrax-tools/styles.css";
 
-import "./index.css";`}</code>
-        </pre>
+import "./index.css";`}
+          language="tsx"
+        />
       </section>
 
       <section className="preview-section">
@@ -119,14 +124,15 @@ import "./index.css";`}</code>
           the root layout.
         </p>
 
-        <pre className="code-block">
-          <code>{`// app/layout.tsx
+        <LegacyCodeBlock
+          code={`// app/layout.tsx
 
 import "@cold/syrax-ui/styles.css";
 import "@cold/syrax-tools/styles.css";
 
-import "./globals.css";`}</code>
-        </pre>
+import "./globals.css";`}
+          language="tsx"
+        />
       </section>
 
       <section className="preview-section">
@@ -138,8 +144,8 @@ import "./globals.css";`}</code>
           throughout your application.
         </p>
 
-        <pre className="code-block">
-          <code>{`import { Button } from "@cold/syrax-ui";
+        <LegacyCodeBlock
+          code={`import { Button } from "@cold/syrax-ui";
 
 export default function App() {
   return (
@@ -147,8 +153,9 @@ export default function App() {
       Save
     </Button>
   );
-}`}</code>
-        </pre>
+}`}
+          language="tsx"
+        />
       </section>
 
       <section className="preview-section">
@@ -160,16 +167,17 @@ export default function App() {
           not be imported into client-only modules.
         </p>
 
-        <pre className="code-block">
-          <code>{`import {
+        <LegacyCodeBlock
+          code={`import {
   createServerRequestManager,
 } from "@cold/syrax-tools/server";
 
 export const serverRequests =
   createServerRequestManager({
     baseURL: process.env.API_URL!,
-  });`}</code>
-        </pre>
+  });`}
+          language="typescript"
+        />
       </section>
 
       <section className="preview-section">
@@ -181,13 +189,14 @@ export const serverRequests =
           and package the workspaces locally.
         </p>
 
-        <pre className="code-block">
-          <code>{`npm ci --include=dev
+        <LegacyCodeBlock
+          code={`npm ci --include=dev
 npm run build
 
 npm pack -w @cold/syrax-ui
-npm pack -w @cold/syrax-tools`}</code>
-        </pre>
+npm pack -w @cold/syrax-tools`}
+          language="bash"
+        />
 
         <p className="description">
           The generated tarballs can be installed in

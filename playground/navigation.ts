@@ -26,6 +26,32 @@ export const routes = {
 
   severInfinityList:
     "/tools/sever-infinity-list",
+  severInfinityListArchitecture:
+    "/tools/sever-infinity-list/architecture",
+  severInfinityListCoreConcepts:
+    "/tools/sever-infinity-list/core-concepts",
+  severInfinityListGuides:
+    "/tools/sever-infinity-list/guides",
+  severInfinityListQuickStart:
+    "/tools/sever-infinity-list/quick-start",
+  severInfinityListPagination:
+    "/tools/sever-infinity-list/pagination",
+  severInfinityListScroll:
+    "/tools/sever-infinity-list/infinite-scroll",
+  severInfinityListFilters:
+    "/tools/sever-infinity-list/filters-search",
+  severInfinityListLoading:
+    "/tools/sever-infinity-list/loading-empty-states",
+  severInfinityListAdapters:
+    "/tools/sever-infinity-list/response-adapters",
+  severInfinityListCaching:
+    "/tools/sever-infinity-list/cache-refresh",
+  severInfinityListStyling:
+    "/tools/sever-infinity-list/styling-customization",
+  severInfinityListExamples:
+    "/tools/sever-infinity-list/examples",
+  severInfinityListApi:
+    "/tools/sever-infinity-list/api-reference",
 } as const;
 
 

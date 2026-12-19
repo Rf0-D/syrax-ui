@@ -2,6 +2,8 @@ import type {
   PlaygroundPage,
 } from "../navigation";
 
+import type { MessageKey } from "../i18n";
+
 /* ========================================
    Navigation page
    ======================================== */
@@ -11,7 +13,7 @@ export interface NavigationPageItem {
 
   id: PlaygroundPage;
 
-  label: string;
+  label: MessageKey;
 }
 
 /* ========================================
@@ -23,7 +25,7 @@ export interface NavigationGroupItem {
 
   id: string;
 
-  label: string;
+  label: MessageKey;
 
   children: readonly NavigationNode[];
 
@@ -39,7 +41,7 @@ export interface NavigationPendingItem {
 
   id: string;
 
-  label: string;
+  label: MessageKey;
 }
 
 /* ========================================

@@ -25,6 +25,8 @@ import {
   openPageAncestors,
 } from "../../navigation/navigation.utils";
 
+import { useLanguage } from "../../i18n";
+
 /* ========================================
    Storage
    ======================================== */
@@ -118,6 +120,8 @@ interface NavigationItemsProps {
   onNavigate: (
     page: PlaygroundPage
   ) => void;
+
+  translate: ReturnType<typeof useLanguage>["t"];
 }
 
 function NavigationItems({
@@ -127,6 +131,7 @@ function NavigationItems({
   depth,
   onToggle,
   onNavigate,
+  translate,
 }: NavigationItemsProps) {
   return (
     <ul
@@ -157,7 +162,7 @@ function NavigationItems({
                 }
               >
                 <span>
-                  {node.label}
+                  {translate(node.label)}
                 </span>
 
                 <Chevron open={open} />
@@ -176,6 +181,7 @@ function NavigationItems({
                     depth={depth + 1}
                     onToggle={onToggle}
                     onNavigate={onNavigate}
+                    translate={translate}
                   />
                 )}
               </div>
@@ -188,13 +194,13 @@ function NavigationItems({
             <li key={node.id}>
               <span
                 className="docs-nav-pending"
-                title="Documentation coming soon"
+                title={translate("nav.soonTitle")}
               >
                 <span>
-                  {node.label}
+                  {translate(node.label)}
                 </span>
 
-                <small> Soon </small>
+                <small> {translate("nav.soon")} </small>
               </span>
             </li>
           );
@@ -230,7 +236,7 @@ function NavigationItems({
                 onNavigate(node.id);
               }}
             >
-              {node.label}
+              {translate(node.label)}
             </a>
           </li>
         );
@@ -255,6 +261,8 @@ export default function DocsNavigationTree({
   currentPage,
   onNavigate,
 }: DocsNavigationTreeProps) {
+  const { t } = useLanguage();
+
   const [groups, setGroups] =
     useState<NavigationGroupState>(
       () =>
@@ -302,7 +310,7 @@ export default function DocsNavigationTree({
   return (
     <nav
       className="docs-navigation"
-      aria-label="Documentation navigation"
+      aria-label={t("nav.label")}
     >
       <NavigationItems
         nodes={navigationConfig}
@@ -311,6 +319,7 @@ export default function DocsNavigationTree({
         depth={0}
         onToggle={toggleGroup}
         onNavigate={onNavigate}
+        translate={t}
       />
     </nav>
   );

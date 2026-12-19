@@ -7,6 +7,8 @@ import type {
 import DocsNavigationTree
   from "./documentation/DocsNavigationTree";
 
+import { useLanguage } from "../i18n";
+
 /* ========================================
    Types
    ======================================== */
@@ -24,6 +26,8 @@ export default function Sidebar({
   currentPage,
   onNavigate,
 }: SidebarProps) {
+  const { t } = useLanguage();
+
   return (
     <aside className="sidebar">
       {/* Brand */}
@@ -42,7 +46,7 @@ export default function Sidebar({
       </a>
 
       <p className="brand-description">
-        Native Component Library
+        {t("brand.description")}
       </p>
 
       {/* Navigation */}

@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import Sidebar from "./components/Sidebar";
 
 import { useNavigation } from "./navigation";
+import { useLanguage } from "./i18n";
 
 /* ========================================
    Getting Started
@@ -49,6 +50,17 @@ import ServerRequestManagerApiReferencePage
 import SeverInfinityListPage
   from "./pages/tools/SeverInfinityListPage";
 
+import SeverInfinityListQuickStartPage
+  from "./pages/tools/sever-infinity-list/QuickStartPage";
+import SeverInfinityListCoreConceptsPage
+  from "./pages/tools/sever-infinity-list/CoreConceptsPage";
+import SeverInfinityListGuidesPage
+  from "./pages/tools/sever-infinity-list/GuidesPage";
+import SeverInfinityListExamplesPage
+  from "./pages/tools/sever-infinity-list/ExamplesPage";
+import SeverInfinityListApiPage
+  from "./pages/tools/sever-infinity-list/ApiReferencePage";
+
 /* ========================================
    Application
    ======================================== */
@@ -61,6 +73,9 @@ export default function App() {
 
   const [primary, setPrimary] =
     useState<string | null>(null);
+
+  const { language, setLanguage, t } =
+    useLanguage();
 
   /* ========================================
      Theme configuration
@@ -136,6 +151,45 @@ export default function App() {
       case "severInfinityList":
         return <SeverInfinityListPage />;
 
+      case "severInfinityListArchitecture":
+        return <SeverInfinityListCoreConceptsPage />;
+
+      case "severInfinityListCoreConcepts":
+        return <SeverInfinityListCoreConceptsPage />;
+
+      case "severInfinityListGuides":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListQuickStart":
+        return <SeverInfinityListQuickStartPage />;
+
+      case "severInfinityListPagination":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListScroll":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListFilters":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListLoading":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListAdapters":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListCaching":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListStyling":
+        return <SeverInfinityListGuidesPage />;
+
+      case "severInfinityListExamples":
+        return <SeverInfinityListExamplesPage />;
+
+      case "severInfinityListApi":
+        return <SeverInfinityListApiPage />;
+
       default:
         return <IntroductionPage />;
     }
@@ -166,11 +220,11 @@ export default function App() {
 
       <main className="main">
         <header className="topbar">
-          <span>Documentation</span>
+          <span>{t("app.documentation")}</span>
 
           <div className="theme-controls">
             <label htmlFor="primary-color">
-              Primary
+              {t("app.primary")}
             </label>
 
             <input
@@ -190,7 +244,7 @@ export default function App() {
               className="control-button"
               onClick={() => setPrimary(null)}
             >
-              Reset
+              {t("app.reset")}
             </button>
 
             <button
@@ -200,8 +254,34 @@ export default function App() {
                 setDark((value) => !value)
               }
             >
-              {dark ? "Light" : "Dark"}
+              {dark
+                ? t("app.light")
+                : t("app.dark")}
             </button>
+
+            <label
+              htmlFor="documentation-language"
+              className="sr-only"
+            >
+              {t("app.language")}
+            </label>
+
+            <select
+              id="documentation-language"
+              className="language-select"
+              value={language}
+              aria-label={t("app.language")}
+              onChange={(event) =>
+                setLanguage(
+                  event.target.value === "es"
+                    ? "es"
+                    : "en"
+                )
+              }
+            >
+              <option value="en">English — EN</option>
+              <option value="es">Español — ES</option>
+            </select>
           </div>
         </header>
 

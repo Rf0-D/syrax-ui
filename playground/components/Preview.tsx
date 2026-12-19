@@ -1,10 +1,16 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
+import { useLanguage } from "../i18n";
+import { LegacyCodeBlock } from "./documentation";
+import type {
+  DocsCodeLanguage,
+} from "./documentation";
 
 interface PreviewProps {
   title: string;
   description?: string;
   code?: string;
+  codeLanguage?: DocsCodeLanguage;
   children: ReactNode;
 }
 
@@ -12,8 +18,11 @@ export default function Preview({
   title,
   description,
   code,
+  codeLanguage = "tsx",
   children,
 }: PreviewProps) {
+  const { t } = useLanguage();
+
   const [showCode, setShowCode] = useState(false);
 
   return (
@@ -32,7 +41,7 @@ export default function Preview({
             aria-pressed={!showCode}
             onClick={() => setShowCode(false)}
           >
-            Preview
+            {t("preview.preview")}
           </button>
 
           {code && (
@@ -42,7 +51,7 @@ export default function Preview({
               aria-pressed={showCode}
               onClick={() => setShowCode(true)}
             >
-              Code
+              {t("preview.code")}
             </button>
           )}
         </div>
@@ -52,9 +61,10 @@ export default function Preview({
         </div>
 
         {showCode && (
-          <pre className="code-block">
-            <code>{code}</code>
-          </pre>
+          <LegacyCodeBlock
+            code={code ?? ""}
+            language={codeLanguage}
+          />
         )}
       </div>
     </section>

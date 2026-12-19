@@ -160,6 +160,35 @@ body {
   cursor: pointer;
 }
 
+.language-select {
+  max-width: 150px;
+  padding: 7px 28px 7px 10px;
+  border: 1px solid var(--syrax-border);
+  border-radius: 6px;
+  background: var(--syrax-background);
+  color: var(--syrax-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.control-button:focus-visible,
+.language-select:focus-visible {
+  outline: 2px solid var(--syrax-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Documentation */
 
 .documentation {

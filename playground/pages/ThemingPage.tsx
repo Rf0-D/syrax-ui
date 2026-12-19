@@ -1,3 +1,5 @@
+import { LegacyCodeBlock } from "../components/documentation";
+
 const uiTokens = [
   ["--syrax-primary", "Primary action background"],
   ["--syrax-primary-foreground", "Primary action text"],
@@ -162,8 +164,8 @@ export default function ThemingPage() {
           stylesheet to customize components globally.
         </p>
 
-        <pre className="code-block">
-          <code>{`:root {
+        <LegacyCodeBlock
+          code={`:root {
   --syrax-primary: #2563eb;
   --syrax-primary-foreground: #ffffff;
   --syrax-primary-hover: #1d4ed8;
@@ -180,8 +182,9 @@ export default function ThemingPage() {
   --syrax-tools-ring: #60a5fa;
   --syrax-tools-radius: 0.75rem;
   --syrax-tools-spinner-size: 1.5rem;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
       </section>
 
       <section className="preview-section">
@@ -193,22 +196,24 @@ export default function ThemingPage() {
           only that part of the application.
         </p>
 
-        <pre className="code-block">
-          <code>{`.custom-theme {
+        <LegacyCodeBlock
+          code={`.custom-theme {
   --syrax-primary: #7c3aed;
   --syrax-primary-foreground: #ffffff;
   --syrax-primary-hover: #6d28d9;
   --syrax-radius: 1rem;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
 
-        <pre className="code-block">
-          <code>{`<section className="custom-theme">
+        <LegacyCodeBlock
+          code={`<section className="custom-theme">
   <Button variant="primary">
     Save changes
   </Button>
-</section>`}</code>
-        </pre>
+</section>`}
+          language="tsx"
+        />
 
         <p className="description">
           Components inside the container inherit
@@ -225,8 +230,8 @@ export default function ThemingPage() {
           values using CSS selectors such as data-theme.
         </p>
 
-        <pre className="code-block">
-          <code>{`[data-theme="light"] {
+        <LegacyCodeBlock
+          code={`[data-theme="light"] {
   --syrax-background: #ffffff;
   --syrax-foreground: #18181b;
   --syrax-border: #d4d4d8;
@@ -236,8 +241,9 @@ export default function ThemingPage() {
   --syrax-background: #18181b;
   --syrax-foreground: #fafafa;
   --syrax-border: #3f3f46;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
 
         <p className="description">
           Syrax Tools also provides built-in theme
@@ -245,11 +251,12 @@ export default function ThemingPage() {
           data-theme attributes and light or dark classes.
         </p>
 
-        <pre className="code-block">
-          <code>{`<main data-theme="dark">
+        <LegacyCodeBlock
+          code={`<main data-theme="dark">
   {/* Application content */}
-</main>`}</code>
-        </pre>
+</main>`}
+          language="tsx"
+        />
       </section>
 
       <section className="preview-section">
@@ -260,14 +267,15 @@ export default function ThemingPage() {
           interaction states such as hover and focus.
         </p>
 
-        <pre className="code-block">
-          <code>{`.brand-button {
+        <LegacyCodeBlock
+          code={`.brand-button {
   --syrax-primary: #2563eb;
   --syrax-primary-foreground: #ffffff;
   --syrax-primary-hover: #1d4ed8;
   --syrax-ring: #60a5fa;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
 
         <p className="description">
           Using design tokens allows components to retain

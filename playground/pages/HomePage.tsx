@@ -1,6 +1,9 @@
 import { ColdDragon } from "../icons";
+import { useLanguage } from "../i18n";
 
 export default function HomePage() {
+  const { t } = useLanguage();
+
   return (
     <div className="landing">
       <header className="landing-header">
@@ -14,12 +17,12 @@ export default function HomePage() {
           <span>Syrax UI</span>
         </a>
 
-        <nav aria-label="Main navigation">
+        <nav aria-label={t("home.mainNavigation")}>
           <a
             href="#/introduction"
             className="landing-nav-link"
           >
-            Documentation
+            {t("app.documentation")}
           </a>
         </nav>
       </header>
@@ -36,7 +39,7 @@ export default function HomePage() {
           <h1>Syrax UI</h1>
 
           <p className="landing-description">
-            Native React Component Library
+            {t("home.description")}
           </p>
 
           <span className="landing-package">
@@ -52,7 +55,7 @@ export default function HomePage() {
               href="#/introduction"
               className="landing-button primary"
             >
-              Get started
+              {t("home.getStarted")}
               <span aria-hidden="true">→</span>
             </a>
 
@@ -60,7 +63,7 @@ export default function HomePage() {
               href="#/components/button"
               className="landing-button secondary"
             >
-              Explore components
+              {t("home.explore")}
             </a>
           </div>
         </div>

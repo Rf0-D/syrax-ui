@@ -1,4 +1,5 @@
 import { Button } from "@cold/syrax-ui";
+import { LegacyCodeBlock } from "../components/documentation";
 
 export default function CustomizationPage() {
   return (
@@ -41,21 +42,23 @@ export default function CustomizationPage() {
           classes to supported components.
         </p>
 
-        <pre className="code-block">
-          <code>{`import { Button } from "@cold/syrax-ui";
+        <LegacyCodeBlock
+          code={`import { Button } from "@cold/syrax-ui";
 
 <Button className="custom-button">
   Save changes
-</Button>`}</code>
-        </pre>
+</Button>`}
+          language="tsx"
+        />
 
-        <pre className="code-block">
-          <code>{`.custom-button {
+        <LegacyCodeBlock
+          code={`.custom-button {
   border-radius: 999px;
   padding-inline: 2rem;
   font-weight: 700;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
       </section>
 
       <section className="preview-section">
@@ -165,14 +168,15 @@ export default function CustomizationPage() {
           through className.
         </p>
 
-        <pre className="code-block">
-          <code>{`<Button
+        <LegacyCodeBlock
+          code={`<Button
   variant="primary"
   className="rounded-full px-8 font-bold"
 >
   Save changes
-</Button>`}</code>
-        </pre>
+</Button>`}
+          language="tsx"
+        />
 
         <p className="description">
           For predictable precedence with Tailwind CSS v4,
@@ -180,8 +184,8 @@ export default function CustomizationPage() {
           loading the stylesheets.
         </p>
 
-        <pre className="code-block">
-          <code>{`@layer theme, base,
+        <LegacyCodeBlock
+          code={`@layer theme, base,
        syrax-ui-theme,
        syrax-ui-components,
        syrax-tools-theme,
@@ -190,8 +194,9 @@ export default function CustomizationPage() {
 
 @import "@cold/syrax-ui/styles.css";
 @import "@cold/syrax-tools/styles.css";
-@import "tailwindcss";`}</code>
-        </pre>
+@import "tailwindcss";`}
+          language="css"
+        />
 
         <p className="description">
           Import only the packages used by your
@@ -216,29 +221,31 @@ export default function CustomizationPage() {
           the default interaction states.
         </p>
 
-        <pre className="code-block">
-          <code>{`.brand-button {
+        <LegacyCodeBlock
+          code={`.brand-button {
   --syrax-primary: #7c3aed;
   --syrax-primary-foreground: #ffffff;
   --syrax-primary-hover: #6d28d9;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
 
         <p className="description">
           When overriding visual properties directly,
           define related interaction states when needed.
         </p>
 
-        <pre className="code-block">
-          <code>{`.brand-button {
+        <LegacyCodeBlock
+          code={`.brand-button {
   background-color: #7c3aed;
   color: #ffffff;
 }
 
 .brand-button:hover:not(:disabled) {
   background-color: #6d28d9;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
       </section>
 
       <section className="preview-section">
@@ -254,17 +261,18 @@ export default function CustomizationPage() {
           for its container, list and item wrappers.
         </p>
 
-        <pre className="code-block">
-          <code>{`<SeverInfinityList
+        <LegacyCodeBlock
+          code={`<SeverInfinityList
   {...listProps}
   className="publications"
   listClassName="publications-grid"
   itemWrapperClassName="publication-item"
-/>`}</code>
-        </pre>
+/>`}
+          language="tsx"
+        />
 
-        <pre className="code-block">
-          <code>{`.publications-grid {
+        <LegacyCodeBlock
+          code={`.publications-grid {
   display: grid;
   grid-template-columns:
     repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -273,8 +281,9 @@ export default function CustomizationPage() {
 
 .publication-item {
   border-radius: 1rem;
-}`}</code>
-        </pre>
+}`}
+          language="css"
+        />
 
         <p className="description">
           In this example, listProps represents the

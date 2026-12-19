@@ -2,20 +2,24 @@ import type {
   DocsTableOfContentsProps,
 } from "./documentation.types";
 
+import { useLanguage } from "../../i18n";
+
 export default function DocsTableOfContents({
   headings,
   activeId,
   onNavigate,
 }: DocsTableOfContentsProps) {
+  const { t } = useLanguage();
+
   if (headings.length === 0) {
     return null;
   }
 
   return (
     <aside className="docs-toc">
-      <nav aria-label="On this page">
+      <nav aria-label={t("docs.onThisPage")}>
         <h2 className="docs-toc-title">
-          On this page
+          {t("docs.onThisPage")}
         </h2>
 
         <ul className="docs-toc-list">

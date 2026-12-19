@@ -2,6 +2,8 @@ import type {
   DocsPaginationProps,
 } from "./documentation.types";
 
+import { useLanguage } from "../../i18n";
+
 function Arrow({
   direction,
 }: {
@@ -38,6 +40,8 @@ export default function DocsPagination({
   previous,
   next,
 }: DocsPaginationProps) {
+  const { t } = useLanguage();
+
   if (!previous && !next) {
     return null;
   }
@@ -45,7 +49,7 @@ export default function DocsPagination({
   return (
     <nav
       className="docs-pagination"
-      aria-label="Documentation pagination"
+      aria-label={t("docs.paginationLabel")}
     >
       {previous ? (
         <a
@@ -55,7 +59,7 @@ export default function DocsPagination({
           <Arrow direction="left" />
 
           <div>
-            <small>Previous</small>
+            <small>{t("docs.previous")}</small>
 
             <strong>{previous.title}</strong>
 
@@ -76,7 +80,7 @@ export default function DocsPagination({
           className="docs-pagination-link next"
         >
           <div>
-            <small>Next</small>
+            <small>{t("docs.next")}</small>
 
             <strong>{next.title}</strong>
 

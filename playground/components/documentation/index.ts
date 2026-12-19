@@ -11,6 +11,14 @@ export {
 } from "./DocsCode";
 
 export {
+  default as HighlightedCode,
+} from "./HighlightedCode";
+
+export {
+  default as LegacyCodeBlock,
+} from "./LegacyCodeBlock";
+
+export {
   default as DocsCallout,
 } from "./DocsCallout";
 

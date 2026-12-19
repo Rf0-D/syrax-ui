@@ -10,34 +10,34 @@ export const navigationConfig = [
   {
     type: "group",
     id: "getting-started",
-    label: "Getting Started",
+    label: "nav.gettingStarted",
     defaultOpen: true,
 
     children: [
       {
         type: "page",
         id: "introduction",
-        label: "Introduction",
+        label: "nav.introduction",
       },
       {
         type: "page",
         id: "installation",
-        label: "Installation",
+        label: "nav.installation",
       },
       {
         type: "page",
         id: "styling",
-        label: "Styling",
+        label: "nav.styling",
       },
       {
         type: "page",
         id: "theming",
-        label: "Theming",
+        label: "nav.theming",
       },
       {
         type: "page",
         id: "customization",
-        label: "Customization",
+        label: "nav.customization",
       },
     ],
   },
@@ -45,33 +45,33 @@ export const navigationConfig = [
   {
     type: "group",
     id: "components",
-    label: "Components",
+    label: "nav.components",
 
     children: [
       {
         type: "page",
         id: "button",
-        label: "Button",
+        label: "nav.button",
       },
       {
         type: "page",
         id: "input",
-        label: "Input",
+        label: "nav.input",
       },
       {
         type: "page",
         id: "card",
-        label: "Card",
+        label: "nav.card",
       },
       {
         type: "page",
         id: "dialog",
-        label: "Dialog",
+        label: "nav.dialog",
       },
       {
         type: "page",
         id: "dropdownMenu",
-        label: "DropdownMenu",
+        label: "nav.dropdownMenu",
       },
     ],
   },
@@ -79,13 +79,13 @@ export const navigationConfig = [
   {
     type: "group",
     id: "tools",
-    label: "Tools",
+    label: "nav.tools",
 
     children: [
       {
         type: "page",
         id: "toolsIntroduction",
-        label: "Introduction",
+        label: "nav.introduction",
       },
 
       /* ========================================
@@ -95,64 +95,64 @@ export const navigationConfig = [
       {
         type: "group",
         id: "server-tools",
-        label: "Server",
+        label: "nav.server",
 
         children: [
           {
             type: "group",
             id: "server-request-manager",
-            label: "ServerRequestManager",
+            label: "nav.serverRequestManager",
 
             children: [
               {
                 type: "page",
                 id: "serverRequestManager",
-                label: "Overview",
+                label: "nav.overview",
               },
               {
                 type: "page",
                 id: "serverRequestManagerQuickStart",
-                label: "Quick Start",
+                label: "nav.quickStart",
               },
               {
                 type: "pending",
                 id: "server-request-configuration",
-                label: "Configuration",
+                label: "nav.configuration",
               },
               {
                 type: "pending",
                 id: "server-request-authentication",
-                label: "Authentication",
+                label: "nav.authentication",
               },
               {
                 type: "pending",
                 id: "server-request-http-methods",
-                label: "HTTP Methods",
+                label: "nav.httpMethods",
               },
               {
                 type: "pending",
                 id: "server-request-caching",
-                label: "Caching & Revalidation",
+                label: "nav.cachingRevalidation",
               },
               {
                 type: "pending",
                 id: "server-request-hosts",
-                label: "Multiple Hosts",
+                label: "nav.multipleHosts",
               },
               {
                 type: "pending",
                 id: "server-request-uploads",
-                label: "File Uploads",
+                label: "nav.fileUploads",
               },
               {
                 type: "pending",
                 id: "server-request-errors",
-                label: "Error Handling",
+                label: "nav.errorHandling",
               },
               {
                 type: "page",
                 id: "serverRequestManagerApiReference",
-                label: "API Reference",
+                label: "nav.apiReference",
               },
             ],
           },
@@ -164,58 +164,38 @@ export const navigationConfig = [
           {
             type: "group",
             id: "server-infinity-list",
-            label: "SeverInfinityList",
+            label: "nav.severInfinityList",
 
             children: [
               {
                 type: "page",
                 id: "severInfinityList",
-                label: "Overview",
+                label: "nav.overview",
               },
               {
-                type: "pending",
-                id: "infinite-list-quick-start",
-                label: "Quick Start",
+                type: "page",
+                id: "severInfinityListQuickStart",
+                label: "nav.quickStart",
               },
               {
-                type: "pending",
-                id: "infinite-list-pagination",
-                label: "Pagination",
+                type: "page",
+                id: "severInfinityListCoreConcepts",
+                label: "nav.coreConcepts",
               },
               {
-                type: "pending",
-                id: "infinite-list-scroll",
-                label: "Infinite Scroll",
+                type: "page",
+                id: "severInfinityListGuides",
+                label: "nav.guides",
               },
               {
-                type: "pending",
-                id: "infinite-list-filters",
-                label: "Filters & Search",
+                type: "page",
+                id: "severInfinityListExamples",
+                label: "nav.examples",
               },
               {
-                type: "pending",
-                id: "infinite-list-loading",
-                label: "Loading & Empty States",
-              },
-              {
-                type: "pending",
-                id: "infinite-list-adapters",
-                label: "Response Adapters",
-              },
-              {
-                type: "pending",
-                id: "infinite-list-caching",
-                label: "Cache & Refresh",
-              },
-              {
-                type: "pending",
-                id: "infinite-list-examples",
-                label: "Examples",
-              },
-              {
-                type: "pending",
-                id: "infinite-list-api",
-                label: "API Reference",
+                type: "page",
+                id: "severInfinityListApi",
+                label: "nav.apiReference",
               },
             ],
           },
@@ -229,12 +209,12 @@ export const navigationConfig = [
       {
         type: "pending",
         id: "client-tools",
-        label: "Client",
+        label: "nav.client",
       },
       {
         type: "pending",
         id: "hooks",
-        label: "Hooks",
+        label: "nav.hooks",
       },
     ],
   },

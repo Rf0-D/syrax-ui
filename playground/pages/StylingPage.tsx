@@ -1,3 +1,5 @@
+import { LegacyCodeBlock } from "../components/documentation";
+
 export default function StylingPage() {
   return (
     <article className="documentation">
@@ -64,11 +66,12 @@ export default function StylingPage() {
           application styles.
         </p>
 
-        <pre className="code-block">
-          <code>{`syrax:inline-flex
+        <LegacyCodeBlock
+          code={`syrax:inline-flex
 syrax:items-center
-syrax:justify-center`}</code>
-        </pre>
+syrax:justify-center`}
+          language="text"
+        />
 
         <p className="description">
           Consumers do not need to install or configure
@@ -90,11 +93,12 @@ syrax:justify-center`}</code>
           Syrax UI and does not require a CSS framework.
         </p>
 
-        <pre className="code-block">
-          <code>{`syrax-tools-list
+        <LegacyCodeBlock
+          code={`syrax-tools-list
 syrax-tools-list-items
-syrax-tools-spinner`}</code>
-        </pre>
+syrax-tools-spinner`}
+          language="text"
+        />
       </section>
 
       <section className="preview-section">
@@ -105,10 +109,11 @@ syrax-tools-spinner`}</code>
           application entry point or root layout.
         </p>
 
-        <pre className="code-block">
-          <code>{`import "@cold/syrax-ui/styles.css";
-import "@cold/syrax-tools/styles.css";`}</code>
-        </pre>
+        <LegacyCodeBlock
+          code={`import "@cold/syrax-ui/styles.css";
+import "@cold/syrax-tools/styles.css";`}
+          language="typescript"
+        />
 
         <p className="description">
           Repeated stylesheet imports are not required
@@ -173,13 +178,14 @@ import "@cold/syrax-tools/styles.css";`}</code>
           precedence depends on the established layer order.
         </p>
 
-        <pre className="code-block">
-          <code>{`@layer syrax-ui-theme,
+        <LegacyCodeBlock
+          code={`@layer syrax-ui-theme,
        syrax-ui-components,
        syrax-tools-theme,
        syrax-tools-components,
-       application;`}</code>
-        </pre>
+       application;`}
+          language="css"
+        />
 
         <p className="description">
           Declare the desired layer order before the

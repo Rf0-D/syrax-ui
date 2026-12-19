@@ -157,7 +157,7 @@ export function getAdjacentPages(
 export function getNavigationBreadcrumbs(
   nodes: readonly NavigationNode[],
   page: PlaygroundPage
-): string[] | null {
+): NavigationNode["label"][] | null {
   for (const node of nodes) {
     if (
       node.type === "page" &&

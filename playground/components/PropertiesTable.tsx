@@ -1,3 +1,5 @@
+import { useLanguage } from "../i18n";
+
 export interface PropertyDefinition {
   name: string;
   type: string;
@@ -13,25 +15,28 @@ interface PropertiesTableProps {
 }
 
 export default function PropertiesTable({
-  title = "Properties",
+  title,
   properties,
   note,
 }: PropertiesTableProps) {
+  const { t } = useLanguage();
+  const resolvedTitle = title ?? t("properties.title");
+
   return (
     <section className="properties-section">
-      <h2>{title}</h2>
+      <h2>{resolvedTitle}</h2>
 
       <div className="properties-table-wrapper">
         <table
           className="properties-table"
-          aria-label={title}
+          aria-label={resolvedTitle}
         >
           <thead>
             <tr>
-              <th scope="col">Property</th>
-              <th scope="col">Type</th>
-              <th scope="col">Default</th>
-              <th scope="col">Description</th>
+              <th scope="col">{t("properties.property")}</th>
+              <th scope="col">{t("properties.type")}</th>
+              <th scope="col">{t("properties.default")}</th>
+              <th scope="col">{t("properties.description")}</th>
             </tr>
           </thead>
 
@@ -44,7 +49,7 @@ export default function PropertiesTable({
                   {property.required && (
                     <span
                       className="property-required"
-                      title="Required property"
+                      title={t("properties.requiredTitle")}
                     >
                       *
                     </span>
@@ -58,7 +63,7 @@ export default function PropertiesTable({
                 <td>
                   <code>
                     {property.required
-                      ? "Required"
+                      ? t("properties.required")
                       : property.defaultValue ?? "undefined"}
                   </code>
                 </td>
