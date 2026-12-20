@@ -4,7 +4,8 @@
   "description": "Syrax UI - Native React component library",
   "scripts": {
     "test": "npm run typecheck",
-    "typecheck": "npm run typecheck:ui && npm run typecheck:tools && npm run typecheck:syrax",
+    "typecheck": "npm run prepare:syrax && npm run typecheck:syrax",
+    "prepare:syrax": "npm run build:types -w @syrax_cold/syrax-ui && npm run build:types -w @syrax_cold/syrax-tools",
     "build:css": "npm run build:css -w @syrax_cold/syrax-ui",
     "dev:css": "npm run dev:css -w @syrax_cold/syrax-ui",
     "build:js": "npm run build:js -w @syrax_cold/syrax-ui",

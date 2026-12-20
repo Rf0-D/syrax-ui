@@ -40,14 +40,8 @@ jobs:
       - name: Typecheck Monorepo
         run: npm run typecheck
 
-      - name: Build Syrax UI
-        run: npm run build:ui
-
-      - name: Build Syrax Tools
-        run: npm run build:tools
-
-      - name: Build complete Syrax package
-        run: npm run build:syrax
+      - name: Build all packages in dependency order
+        run: npm run build
 
       - name: Validate package outputs
         run: |
