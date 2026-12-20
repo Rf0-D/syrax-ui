@@ -5,7 +5,7 @@ const copy = {
   en: {
     breadcrumb: "Getting Started / Installation",
     title: "Installation",
-    lead: "Choose the package that matches your application. The packages are prepared for version 0.1.0 but are not yet published to npm.",
+    lead: "Choose the package that matches your application. Version 0.2.0 is prepared and validated for manual npm publication.",
     status: "The commands below describe the intended public installation flow. For pre-release validation, use the repository-generated tarballs.",
     choose: "When to choose it",
     install: "Install",
@@ -32,7 +32,7 @@ const copy = {
   es: {
     breadcrumb: "Primeros pasos / Instalación",
     title: "Instalación",
-    lead: "Elige el paquete que corresponda a tu aplicación. Los paquetes están preparados para la versión 0.1.0, pero todavía no se han publicado en npm.",
+    lead: "Elige el paquete que corresponda a tu aplicación. La versión 0.2.0 está preparada y validada para publicación manual en npm.",
     status: "Los comandos siguientes describen el flujo de instalación público previsto. Para validar antes del lanzamiento, usa los tarballs generados por el repositorio.",
     choose: "Cuándo elegirlo",
     install: "Instalación",

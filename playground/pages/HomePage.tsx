@@ -47,7 +47,7 @@ export default function HomePage() {
           </span>
 
           <span className="landing-version">
-            v0.1.0
+            v0.2.0
           </span>
 
           <div className="landing-actions">

@@ -186,7 +186,7 @@ async function navigate(client, url) {
 async function prepareStandaloneConsumer() {
   const temporaryRoot = await mkdtemp(join(tmpdir(), "syrax-browser-consumer-"));
   const consumer = resolve(temporaryRoot, "tools-next");
-  const tarball = resolve(root, "artifacts", "syrax_cold-syrax-tools-0.1.0.tgz");
+  const tarball = resolve(root, "artifacts", "syrax_cold-syrax-tools-0.2.0.tgz");
 
   await cp(resolve(root, "scripts", "fixtures", "tools-next"), consumer, { recursive: true });
   runNpm(["install", "--no-audit", "--no-fund", tarball], consumer);
@@ -213,7 +213,11 @@ let client;
 try {
   serverProcess = spawn(process.execPath, [nextBinary, "start", "-p", String(serverPort)], {
     cwd: consumerDirectory,
-    env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
+    env: {
+      ...process.env,
+      NEXT_TELEMETRY_DISABLED: "1",
+      SYRAX_TEST_BASE_URL: baseUrl,
+    },
     stdio: ["ignore", "pipe", "pipe"],
   });
 
@@ -252,6 +256,22 @@ try {
 
   await client.send("Page.enable");
   await client.send("Runtime.enable");
+
+  await navigate(client, `${baseUrl}/zero`);
+  await waitForEvaluation(
+    client,
+    `Boolean(document.querySelector('[data-testid="zero-item-1"]') && document.querySelector('[data-testid="zero-item-2"]'))`,
+    "zero-config absolute endpoint",
+  );
+  console.log("[browser] Zero-config absolute endpoint with tags and revalidation passed.");
+
+  await navigate(client, `${baseUrl}/auth`);
+  await waitForEvaluation(
+    client,
+    `Boolean(document.querySelector('[data-testid="auth-item-1"]') && document.querySelector('[data-testid="auth-item-3"]'))`,
+    "tool-local authenticated endpoint",
+  );
+  console.log("[browser] Tool-local authentication passed.");
 
   await navigate(client, `${baseUrl}/manual`);
   await waitForEvaluation(

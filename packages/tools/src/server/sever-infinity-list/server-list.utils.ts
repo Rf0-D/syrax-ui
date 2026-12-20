@@ -10,7 +10,8 @@ import type {
    ======================================== */
 
 export function normalizePage(
-  value: string | string[] | undefined
+  value: string | number | boolean |
+    readonly string[] | undefined
 ): number {
   const raw = Array.isArray(value)
     ? value[0]
@@ -59,13 +60,13 @@ export function createServerListSearchParams(
 
     if (Array.isArray(value)) {
       for (const item of value) {
-        searchParams.append(key, item);
+        searchParams.append(key, String(item));
       }
 
       continue;
     }
 
-    searchParams.set(key, value);
+    searchParams.set(key, String(value));
   }
 
   return searchParams;

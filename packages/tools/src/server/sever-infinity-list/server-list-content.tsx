@@ -2,7 +2,6 @@ import "server-only";
 
 import type {
   SeverInfinityListProps,
-  ServerListFetcherOptions,
 } from "./server-list.types.js";
 
 import {
@@ -16,16 +15,12 @@ import {
 } from "./server-list.utils.js";
 
 import {
-  getServerRequestManager,
-} from "../request-manager/index.js";
-
-import {
-  normalizePagination,
-} from "../adapters/normalize-pagination.js";
-
-import {
   ServerListAccumulator,
 } from "./server-list-accumulator.js";
+
+import {
+  getServerListData,
+} from "./server-list-data.js";
 
 /* ========================================
    Server list content
@@ -36,6 +31,12 @@ export async function ServerListContent<TData>({
   params = {},
   fetcher,
   requestManager,
+  getAccessToken,
+  getHeaders,
+  getCacheTags,
+  onUnauthorized,
+  onMissingAccessToken,
+  getErrorMessage,
   access = false,
   serverTag,
   cache,
@@ -86,83 +87,9 @@ export async function ServerListContent<TData>({
     pageParam
   );
 
-  const requestParams = {
-    ...filters,
-    page: String(page),
-  };
-
   /* ========================================
      Server-side data fetching
      ======================================== */
-
-  async function getListData() {
-
-    /* Optional custom fetcher */
-
-    if (fetcher) {
-      const options: ServerListFetcherOptions = {
-        endpoint,
-        params: requestParams,
-        page,
-        pageSize,
-        access,
-
-        ...(serverTag !== undefined
-          ? { serverTag }
-          : {}),
-      };
-
-      return fetcher(options);
-    }
-
-    /* Default Syrax request manager */
-
-    const manager =
-      requestManager ??
-      getServerRequestManager();
-
-    const response =
-      await manager.get<unknown>(
-        endpoint,
-        {
-          access,
-          host,
-          throwOnError: true,
-
-          params: {
-            ...requestParams,
-            page_size: pageSize,
-          },
-
-          ...(cache !== undefined
-            ? { cache }
-            : revalidate === 0
-              ? { cache: false }
-              : serverTag?.length ||
-                revalidate !== undefined
-                ? { cache: true }
-                : {}),
-
-          next: {
-            ...(serverTag !== undefined
-              ? { tags: serverTag }
-              : {}),
-
-            ...(revalidate !== undefined
-              ? { revalidate }
-              : {}),
-          },
-        }
-      );
-
-    /* Normalize backend pagination */
-
-    const adapter =
-      responseAdapter ??
-      normalizePagination<TData>;
-
-    return adapter(response.data);
-  }
 
   /* ========================================
      Validate server response
@@ -170,7 +97,27 @@ export async function ServerListContent<TData>({
 
   const response =
     validateServerListResponse(
-      await getListData()
+      await getServerListData({
+        endpoint,
+        filters,
+        page,
+        pageSize,
+        pageParam,
+        access,
+        host,
+        ...(fetcher !== undefined ? { fetcher } : {}),
+        ...(requestManager !== undefined ? { requestManager } : {}),
+        ...(serverTag !== undefined ? { serverTag } : {}),
+        ...(cache !== undefined ? { cache } : {}),
+        ...(revalidate !== undefined ? { revalidate } : {}),
+        ...(responseAdapter !== undefined ? { responseAdapter } : {}),
+        ...(getAccessToken !== undefined ? { getAccessToken } : {}),
+        ...(getHeaders !== undefined ? { getHeaders } : {}),
+        ...(getCacheTags !== undefined ? { getCacheTags } : {}),
+        ...(onUnauthorized !== undefined ? { onUnauthorized } : {}),
+        ...(onMissingAccessToken !== undefined ? { onMissingAccessToken } : {}),
+        ...(getErrorMessage !== undefined ? { getErrorMessage } : {}),
+      })
     );
 
   const {

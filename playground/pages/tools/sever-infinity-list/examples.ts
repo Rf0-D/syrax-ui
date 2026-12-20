@@ -1,6 +1,5 @@
 export const listExamples = {
-  install: `# Future public release; the workspace packages are currently private.
-npm install @syrax_cold/syrax-tools react react-dom next`,
+  install: `npm install @syrax_cold/syrax-tools`,
 
   rootLayout: `// app/layout.tsx
 import "@syrax_cold/syrax-tools/styles.css";
@@ -16,51 +15,18 @@ export default function RootLayout({ children }: Readonly<{
 }`,
 
   quickStart: `// app/publications/page.tsx — Server Component
-import {
-  SeverInfinityList,
-  createServerListSearchParams,
-  type ServerListFetcher,
-  type ServerListParams,
-} from "@syrax_cold/syrax-tools/server";
+import { SeverInfinityList } from "@syrax_cold/syrax-tools/server";
 
 interface Publication {
   id: number;
   title: string;
 }
 
-const fetchPublications: ServerListFetcher<Publication> =
-  async ({ endpoint, params, pageSize }) => {
-    const query = createServerListSearchParams({
-      ...params,
-      page_size: String(pageSize),
-    });
-
-    const response = await fetch(
-      \`https://api.example.com\${endpoint}?\${query}\`,
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-      throw new Error("Could not load publications.");
-    }
-
-    return response.json();
-  };
-
-export default async function PublicationsPage({
-  searchParams,
-}: {
-  searchParams: Promise<ServerListParams>;
-}) {
-  const params = await searchParams;
-
+export default function PublicationsPage() {
   return (
     <SeverInfinityList<Publication>
-      endpoint="/publications"
-      params={params}
+      endpoint="https://api.example.com/publications/"
       pageSize={12}
-      fetcher={fetchPublications}
-      getItemKey={(publication) => publication.id}
       item={(publication) => (
         <article>
           <h2>{publication.title}</h2>
@@ -69,6 +35,24 @@ export default async function PublicationsPage({
     />
   );
 }`,
+
+  relativeEndpoint: `<SeverInfinityList<Publication>
+  endpoint="/publications/"
+  host={process.env.BACKEND_URL}
+  item={(publication) => <PublicationCard post={publication} />}
+/>`,
+
+  authentication: `<SeverInfinityList<Publication>
+  endpoint="/publications/"
+  host={process.env.BACKEND_URL}
+  access
+  getAccessToken={async () => {
+    const session = await getServerSession(authOptions);
+    return session?.accessToken;
+  }}
+  onUnauthorized={() => redirect("/login")}
+  item={(publication) => <PublicationCard post={publication} />}
+/>`,
 
   response: `{
   "results": [
@@ -166,27 +150,37 @@ const adaptProducts: ServerListResponseAdapter<Product> =
     };
   };`,
 
-  requestManager: `// lib/server-requests.ts
-import {
-  configureServerRequests,
-} from "@syrax_cold/syrax-tools/server";
-
-export const serverRequests = configureServerRequests({
-  baseURL: "https://api.example.com",
-  defaultCache: false,
-});
-
-// app/products/page.tsx
-import "@/lib/server-requests";
-
-<SeverInfinityList<Product>
-  endpoint="/products"
+  requestManager: `<SeverInfinityList<Product>
+  endpoint="https://api.example.com/products/"
   params={await searchParams}
   pageSize={24}
   serverTag={["products"]}
   revalidate={300}
   item={(product) => <ProductCard product={product} />}
 />;`,
+
+  antu: `<SeverInfinityList<PublicationPost>
+  endpoint="/datacity/publications/all/public/"
+  host={process.env.BACKEND_URL}
+  access={isAuthenticated}
+  getAccessToken={getCurrentAccessToken}
+  params={{ city: cityId, page }}
+  pageSize={5}
+  pageParam="page"
+  serverTag={[CITY_PUBLICATION_CACHE_TAG(cityId)]}
+  item={(post) => (
+    <CityPostCard
+      city_id={cityId}
+      currentUser={currentUser}
+      postAuthorProfileId={post.created_by_profile?.profile_public_id ?? null}
+      repostsCount={post.reposts_count}
+      isReposted={post.is_reposted}
+      {...mapCityPublicationToCardProps(post)}
+    />
+  )}
+  noDataMessage={<GenericEmptyState title="Aún no hay publicaciones" />}
+  endMessage={<p>¡Estás al día!</p>}
+/>`,
 
   styles: `/* Consumer layer declared after the package layers. */
 @layer app {

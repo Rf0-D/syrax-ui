@@ -12,10 +12,10 @@ import {
    ======================================== */
 
 const installExample =
-  "npm install @syrax_cold/syrax-ui";
+  "npm install @syrax_cold/syrax-tools";
 
 const environmentExample =
-  "BACKEND_URL=https://api.example.com";
+  "SYRAX_SERVER_BASE_URL=https://api.example.com";
 
 const configExample = `import "server-only";
 

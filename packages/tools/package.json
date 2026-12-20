@@ -1,6 +1,6 @@
 {
   "name": "@syrax_cold/syrax-tools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Syrax Tools - Native-first application infrastructure",
   "type": "module",
   "license": "MIT",
@@ -10,8 +10,7 @@
     "LICENSE"
   ],
   "sideEffects": [
-    "**/*.css",
-    "**/*.js"
+    "**/*.css"
   ],
   "exports": {
     "./server": {
@@ -25,6 +24,7 @@
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {
+    "test": "npm run build:server && node --conditions=react-server tests/server-request-manager.test.mjs",
     "typecheck": "tsc --noEmit",
     "build:types": "tsc -p tsconfig.types.json",
     "build:server": "tsc -p tsconfig.build.json",

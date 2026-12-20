@@ -5,17 +5,17 @@ import type {
 
 import type {
   ServerRequestCache,
+  ServerRequestConfig,
+  ServerRequestContext,
   ServerRequestManager,
+  ServerRequestParams,
 } from "../request-manager/index.js";
 
 /* ========================================
    Search parameters
    ======================================== */
 
-export type ServerListParams = Record<
-  string,
-  string | string[] | undefined
->;
+export type ServerListParams = ServerRequestParams;
 
 /* ========================================
    Response
@@ -87,6 +87,20 @@ export interface SeverInfinityListProps<TData> {
   revalidate?: number | false;
 
   requestManager?: ServerRequestManager;
+
+  getAccessToken?: ServerRequestConfig["getAccessToken"];
+
+  getHeaders?: (
+    context: ServerRequestContext
+  ) => HeadersInit | Promise<HeadersInit>;
+
+  getCacheTags?: ServerRequestConfig["getCacheTags"];
+
+  onUnauthorized?: ServerRequestConfig["onUnauthorized"];
+
+  onMissingAccessToken?: ServerRequestConfig["onMissingAccessToken"];
+
+  getErrorMessage?: ServerRequestConfig["getErrorMessage"];
 
   fetcher?: ServerListFetcher<TData>;
 

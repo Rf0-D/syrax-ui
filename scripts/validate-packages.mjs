@@ -83,7 +83,7 @@ const syraxManifest = JSON.parse(
 for (const dependency of ["@syrax_cold/syrax-ui", "@syrax_cold/syrax-tools"]) {
   const range = syraxManifest.dependencies?.[dependency];
 
-  if (range !== "^0.1.0" || range.startsWith("workspace:")) {
+  if (range !== `^${syraxManifest.version}` || range.startsWith("workspace:")) {
     throw new Error(`@syrax_cold/syrax: invalid publishable range for ${dependency}`);
   }
 }

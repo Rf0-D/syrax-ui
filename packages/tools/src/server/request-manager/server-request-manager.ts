@@ -37,40 +37,84 @@ function normalizeCache(
    URL construction
    ======================================== */
 
+function getEnvironmentBaseURL(): string | undefined {
+  const runtime = globalThis as typeof globalThis & {
+    process?: {
+      env?: Record<string, string | undefined>;
+    };
+  };
+  const value = runtime.process?.env?.SYRAX_SERVER_BASE_URL?.trim();
+  return value || undefined;
+}
+
+function parseHTTPURL(value: string, label: string): URL {
+  let url: URL;
+
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`${label} must be an absolute HTTP(S) URL.`);
+  }
+
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error(`${label} must use the HTTP or HTTPS protocol.`);
+  }
+
+  return url;
+}
+
+function isAbsoluteURL(value: string): boolean {
+  try {
+    return Boolean(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+}
+
+function joinBaseAndEndpoint(base: URL, endpoint: string): URL {
+  const url = new URL(base.toString());
+  const basePath = url.pathname.replace(/\/$/, "");
+  const endpointPath = endpoint.replace(/^\//, "");
+  const endpointURL = new URL(`http://syrax.invalid/${endpointPath}`);
+
+  url.pathname = `${basePath}/${endpointURL.pathname.replace(/^\//, "")}`
+    .replace(/\/{2,}/g, "/");
+  url.search = endpointURL.search;
+  url.hash = "";
+  return url;
+}
+
 function createRequestURL(
-  baseURL: string,
+  baseURL: string | undefined,
   endpoint: string,
   params?: ServerRequestParams
 ): URL {
-  const base = new URL(baseURL);
+  let url: URL;
 
-  if (
-    base.protocol !== "http:" &&
-    base.protocol !== "https:"
-  ) {
-    throw new Error(
-      "Invalid server request protocol."
-    );
-  }
+  if (isAbsoluteURL(endpoint)) {
+    url = parseHTTPURL(endpoint, "endpoint");
+  } else {
+    if (
+      !endpoint.startsWith("/") ||
+      endpoint.startsWith("//") ||
+      endpoint.includes("\\")
+    ) {
+      throw new Error(
+        "Relative endpoints must start with a single /."
+      );
+    }
 
-  if (
-    !endpoint.startsWith("/") ||
-    endpoint.startsWith("//") ||
-    endpoint.includes("\\")
-  ) {
-    throw new Error(
-      "Endpoint must be a relative path starting with /."
-    );
-  }
+    if (!baseURL) {
+      throw new Error(
+        "Syrax cannot resolve the relative endpoint. Pass a host URL, " +
+        "call configureServerRequests({ baseURL }), or set " +
+        "SYRAX_SERVER_BASE_URL."
+      );
+    }
 
-  const url = new URL(
-    endpoint,
-    base
-  );
-
-  if (url.origin !== base.origin) {
-    throw new Error(
-      "Requests to unconfigured origins are not allowed."
+    url = joinBaseAndEndpoint(
+      parseHTTPURL(baseURL, "host"),
+      endpoint
     );
   }
 
@@ -151,7 +195,7 @@ async function parseResponse(
    ======================================== */
 
 export function createServerRequestManager(
-  config: ServerRequestConfig
+  config: ServerRequestConfig = {}
 ): ServerRequestManager {
   async function request<TData>(
     endpoint: string,
@@ -163,14 +207,15 @@ export function createServerRequestManager(
 
     const host = options.host ?? "default";
 
-    const baseURL =
-      host === "default"
-        ? config.baseURL
+    const baseURL = host === "default"
+      ? config.baseURL ?? getEnvironmentBaseURL()
+      : isAbsoluteURL(host)
+        ? host
         : config.hosts?.[host];
 
-    if (!baseURL) {
+    if (host !== "default" && !baseURL) {
       throw new Error(
-        `Unknown server request host: ${host}`
+        `Unknown server request host alias: ${host}`
       );
     }
 
@@ -185,7 +230,21 @@ export function createServerRequestManager(
       method,
       host,
       access,
+      url: url.toString(),
+      origin: url.origin,
     };
+
+    const configuredOrigins = [
+      config.baseURL,
+      config.baseURL ? undefined : getEnvironmentBaseURL(),
+      ...Object.values(config.hosts ?? {}),
+      isAbsoluteURL(host) ? host : undefined,
+    ]
+      .filter((value): value is string => Boolean(value))
+      .map((value) => parseHTTPURL(value, "configured host").origin);
+
+    const credentialsAllowed = configuredOrigins.length === 0 ||
+      configuredOrigins.includes(url.origin);
 
     const headers = new Headers(
       await config.getHeaders?.(context)
@@ -198,6 +257,16 @@ export function createServerRequestManager(
       headers.set(key, value);
     });
 
+    if (
+      !credentialsAllowed &&
+      (headers.has("Authorization") || headers.has("Cookie"))
+    ) {
+      throw new Error(
+        `Syrax refused to attach credentials to the unconfigured origin ${url.origin}. ` +
+        "Add it as baseURL, a named host, or an explicit host URL."
+      );
+    }
+
     if (!headers.has("Accept")) {
       headers.set(
         "Accept",
@@ -208,6 +277,13 @@ export function createServerRequestManager(
     /* Authentication */
 
     if (access) {
+      if (!credentialsAllowed) {
+        throw new Error(
+          `Syrax refused to attach credentials to the unconfigured origin ${url.origin}. ` +
+          "Add it as baseURL, a named host, or an explicit host URL."
+        );
+      }
+
       const token =
         await config.getAccessToken?.();
 
@@ -230,21 +306,20 @@ export function createServerRequestManager(
       headers.has("Authorization") ||
       headers.has("Cookie");
 
-    const cache =
-      method !== "GET" || authenticated
+    const requestedCache = normalizeCache(
+      options.cache ??
+      config.defaultCache ??
+      (options.next?.revalidate !== undefined ||
+        options.next?.tags?.length
+        ? "force-cache"
+        : "no-store")
+    );
+
+    const cache = method !== "GET" ||
+      authenticated ||
+      options.next?.revalidate === 0
         ? "no-store"
-        : normalizeCache(
-            options.cache ??
-            config.defaultCache ??
-            (
-              options.next?.revalidate === 0
-                ? "no-store"
-                : options.next?.revalidate !== undefined ||
-                  options.next?.tags?.length
-                  ? "force-cache"
-                  : "no-store"
-            )
-          );
+        : requestedCache;
 
     const cacheable =
       method === "GET" &&
@@ -259,15 +334,6 @@ export function createServerRequestManager(
           ])
         )
       : [];
-
-    if (
-      cacheable &&
-      options.next?.revalidate === 0
-    ) {
-      throw new Error(
-        "force-cache cannot be combined with revalidate: 0."
-      );
-    }
 
     /* Request configuration */
 
@@ -336,10 +402,7 @@ export function createServerRequestManager(
       init
     );
 
-    if (
-      access &&
-      response.status === 401
-    ) {
+    if (authenticated && response.status === 401) {
       await config.onUnauthorized?.();
     }
 

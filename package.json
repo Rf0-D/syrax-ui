@@ -1,9 +1,9 @@
 {
   "name": "syrax-monorepo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Syrax UI - Native React component library",
   "scripts": {
-    "test": "npm run typecheck",
+    "test": "npm run typecheck && npm test -w @syrax_cold/syrax-tools",
     "typecheck": "npm run prepare:syrax && npm run typecheck:syrax",
     "prepare:syrax": "npm run build:types -w @syrax_cold/syrax-ui && npm run build:types -w @syrax_cold/syrax-tools",
     "build:css": "npm run build:css -w @syrax_cold/syrax-ui",
@@ -33,7 +33,7 @@
     "test:consumers": "node scripts/test-package-consumers.mjs",
     "test:browser": "node scripts/test-browser-integration.mjs",
     "test:packages": "npm run pack:packages && npm run inspect:packages && npm run test:consumers",
-    "release:check": "npm run typecheck && npm run build && npm run typecheck:playground && npm run validate:translations && npm run build:website && npm run validate:packages && npm run pack:dry-run"
+    "release:check": "npm test && npm run build && npm run typecheck:playground && npm run validate:translations && npm run build:website && npm run validate:packages && npm run pack:dry-run"
   },
   "keywords": [],
   "author": "",
@@ -55,7 +55,7 @@
     "vite": "^8.4.2"
   },
   "dependencies": {
-    "@syrax_cold/syrax-tools": "^0.1.0",
+    "@syrax_cold/syrax-tools": "^0.2.0",
     "server-only": "^0.0.1"
   },
   "workspaces": [

@@ -16,7 +16,7 @@ const copy = {
     principles: "Core principles",
     principlesBody: "Native browser behavior, accessibility, type safety, minimal dependencies, predictable APIs, and composition over unnecessary abstractions.",
     status: "Release status",
-    statusBody: "Version 0.1.0 is being validated for the first public release. The packages are not yet available from npm and public APIs may still change before publication.",
+    statusBody: "Version 0.2.0 is prepared for manual publication after package and external-consumer validation.",
   },
   es: {
     breadcrumb: "Primeros pasos / Introducción",
@@ -33,7 +33,7 @@ const copy = {
     principles: "Principios centrales",
     principlesBody: "Comportamiento nativo del navegador, accesibilidad, seguridad de tipos, dependencias mínimas, APIs predecibles y composición sobre abstracciones innecesarias.",
     status: "Estado del lanzamiento",
-    statusBody: "La versión 0.1.0 está siendo validada para el primer lanzamiento público. Los paquetes todavía no están disponibles en npm y las APIs públicas aún pueden cambiar antes de la publicación.",
+    statusBody: "La versión 0.2.0 está preparada para publicación manual después de validar paquetes y consumidores externos.",
   },
 } as const;
 

@@ -50,7 +50,7 @@ const es = {
         id: "requirements",
         title: "Requisitos",
         paragraphs: [
-          "`SeverInfinityList` requiere React 18 o 19 y Next.js App Router compatible. Los paquetes Syrax siguen privados y sin publicar; el comando representa la instalación pública futura.",
+          "`SeverInfinityList` requiere React 18 o 19 y Next.js App Router compatible.",
         ],
         code: "install",
         language: "bash",
@@ -68,7 +68,7 @@ const es = {
         id: "minimal-example",
         title: "Ejemplo mínimo completo",
         paragraphs: [
-          "La página y el fetcher se ejecutan en servidor. `endpoint` e `item` son obligatorios; cada elemento necesita un `id` válido o `getItemKey`.",
+          "Un endpoint absoluto no necesita manager, provider, módulo de inicialización ni fetcher personalizado. `endpoint` e `item` son obligatorios; cada elemento necesita un `id` válido o `getItemKey`.",
         ],
         code: "quickStart",
         language: "tsx",
@@ -143,11 +143,21 @@ const es = {
     description: "Patrones enfocados para paginación, carga, filtros, respuestas, caché y estilos.",
     sections: [
       {
+        id: "endpoints-auth",
+        title: "Endpoints y autenticación",
+        paragraphs: [
+          "Los endpoints absolutos funcionan directamente. Para uno relativo, pasa un `host` absoluto, configura un `baseURL` compartido o define `SYRAX_SERVER_BASE_URL` solo en servidor.",
+          "Usa `access` y `getAccessToken` para resolver credenciales dentro de cada petición. Si faltan credenciales se lanza un error; las respuestas autenticadas usan siempre `no-store`.",
+        ],
+        code: "authentication",
+        language: "tsx",
+      },
+      {
         id: "pagination",
         title: "Paginación",
         paragraphs: [
           "Solo admite páginas numeradas. `pageSize` vale 9; valores inválidos se convierten en 1. `hasMore` explícito tiene prioridad; de lo contrario se compara con `Math.ceil(count / pageSize)`.",
-          "`pageParam` cambia la clave de URL, mientras el parámetro normalizado sigue llamándose `page`. Cursor y offset no están implementados.",
+          "`pageParam` es la fuente de verdad para la clave de página de la URL y del backend. Cursor y offset no están implementados.",
         ],
         code: "pagePagination",
         language: "tsx",
@@ -192,7 +202,7 @@ const es = {
         id: "cache-refresh",
         title: "Caché y actualización",
         paragraphs: [
-          "La lista delega `cache`, `revalidate` y `serverTag` a `ServerRequestManager`; no posee registros cacheados. `resetKey` descarta identidad acumulada, pero no invalida datos de Next.js.",
+          "Las peticiones públicas usan `no-store` por defecto. Tags o revalidación positiva activan la caché nativa de Next.js. Las peticiones autenticadas permanecen en `no-store` y las combinaciones contradictorias se normalizan. `resetKey` no invalida datos de Next.js.",
         ],
         code: "requestManager",
         language: "tsx",
@@ -212,6 +222,15 @@ const es = {
     title: "Ejemplos",
     description: "Una colección pequeña de patrones distintos soportados por la API actual.",
     sections: [
+      {
+        id: "real-world",
+        title: "Publicaciones autenticadas por ciudad",
+        paragraphs: [
+          "Autenticación local, filtros, tags y estados visuales se componen sin infraestructura Syrax específica de la aplicación.",
+        ],
+        code: "antu",
+        language: "tsx",
+      },
       {
         id: "basic",
         title: "Lista infinita básica",
@@ -298,14 +317,17 @@ const es = {
         table: {
           columns: ["Propiedad", "Tipo", "Default", "Obligatoria", "Descripción"],
           rows: [
-            ["endpoint", "string", "—", "Sí", "Endpoint relativo"],
+            ["endpoint", "string", "—", "Sí", "URL absoluta o endpoint relativo"],
             ["params", "ServerListParams", "{}", "No", "Filtros y página actual"],
             ["access", "boolean", "false", "No", "Solicita autenticación bearer"],
-            ["host", "string", "default", "No", "Host configurado"],
+            ["host", "string", "default", "No", "URL base absoluta o alias configurado"],
             ["cache", "ServerRequestCache", "política manager", "No", "Política fetch delegada"],
             ["serverTag", "string[]", "undefined", "No", "Tags de caché Next.js"],
             ["revalidate", "number | false", "undefined", "No", "Revalidación Next.js"],
-            ["requestManager", "ServerRequestManager", "manager global", "No", "Manager explícito"],
+            ["requestManager", "ServerRequestManager", "resuelto internamente", "No", "Manager explícito"],
+            ["getAccessToken", "() => token", "undefined", "No", "Proveedor de token por petición"],
+            ["getHeaders", "(context) => HeadersInit", "undefined", "No", "Cabeceras por petición"],
+            ["onUnauthorized", "() => void", "undefined", "No", "Maneja HTTP 401"],
             ["fetcher", "ServerListFetcher<TData>", "undefined", "No", "Reemplaza al manager"],
             ["responseAdapter", "ServerListResponseAdapter<TData>", "normalizador interno", "No", "Normaliza datos"],
             ["pageSize", "number", "9", "No", "Tamaño entero positivo"],

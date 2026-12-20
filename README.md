@@ -2,7 +2,7 @@
 
 Syrax is a native-first React ecosystem with accessible UI components and Next.js server tools. The monorepo produces three independently installable packages.
 
-> Release status: prepared for `0.1.0`, but not yet published to npm. The commands below describe the intended public installation flow.
+Version 0.2.0 is prepared for manual npm publication. Package installation and imports are validated from generated tarballs before release.
 
 | Choose | Install | Main imports |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The root package is private. Only the three packages under `packages/` are distr
 
 Syrax es un ecosistema React *native-first* con componentes UI accesibles y herramientas de servidor para Next.js. El monorepo genera tres paquetes instalables de forma independiente.
 
-> Estado: la versión `0.1.0` está en preparación y todavía no ha sido publicada en npm.
+La versión 0.2.0 está preparada para publicación manual. La instalación y los imports se validan desde tarballs antes de publicar.
 
 | Opción | Instalación | Imports principales |
 | --- | --- | --- |

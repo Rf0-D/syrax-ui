@@ -12,6 +12,7 @@ export {
 
 export {
   configureServerRequests,
+  getServerRequestConfig,
   getServerRequestManager,
 } from "./server-request.config.js";
 

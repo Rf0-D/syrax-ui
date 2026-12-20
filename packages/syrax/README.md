@@ -2,8 +2,6 @@
 
 The complete Syrax ecosystem in one install. It depends on the independent UI and Tools packages without duplicating their implementations.
 
-> Release status: `0.1.0` is not yet published to npm.
-
 ```bash
 npm install @syrax_cold/syrax
 ```
@@ -47,4 +45,4 @@ npm install @syrax_cold/syrax
 
 La entrada raíz `@syrax_cold/syrax` también exporta los componentes UI y es segura para el navegador. Las herramientas de servidor solo están disponibles desde `@syrax_cold/syrax/server`. Elige la hoja combinada `@syrax_cold/syrax/styles.css` o una hoja selectiva; no importes ambas estrategias al mismo tiempo.
 
-React y React DOM son dependencias *peer*. Next.js solo es necesario al usar herramientas específicas de Next.js. La versión `0.1.0` todavía no ha sido publicada en npm.
+React y React DOM son dependencias *peer*. Next.js solo es necesario al usar herramientas específicas de Next.js.

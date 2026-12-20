@@ -2,8 +2,6 @@
 
 Accessible, native-first React components with compiled styles and no runtime dependency on Tailwind CSS.
 
-> Release status: `0.1.0` is not yet published to npm.
-
 ```bash
 npm install @syrax_cold/syrax-ui
 ```
@@ -33,5 +31,3 @@ npm install @syrax_cold/syrax-ui
 ```
 
 Importa `@syrax_cold/syrax-ui/styles.css` una sola vez en el nivel de aplicación. Personaliza los componentes con `className` y las variables CSS documentadas; se incluyen tokens para temas claro y oscuro.
-
-La versión `0.1.0` todavía no ha sido publicada en npm.

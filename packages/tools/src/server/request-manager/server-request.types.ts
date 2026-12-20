@@ -47,10 +47,13 @@ export interface ServerRequestContext {
   method: ServerRequestMethod;
   host: string;
   access: boolean;
+  url: string;
+  origin: string;
 }
 
 export interface ServerRequestConfig {
-  baseURL: string;
+  /** Default URL for relative endpoints. Falls back to SYRAX_SERVER_BASE_URL. */
+  baseURL?: string;
 
   hosts?: Record<string, string>;
 

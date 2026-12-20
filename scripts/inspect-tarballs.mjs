@@ -6,9 +6,9 @@ const root = resolve(import.meta.dirname, "..");
 const artifacts = resolve(root, "artifacts");
 const repositoryLicense = await readFile(resolve(root, "LICENSE"), "utf8");
 const archives = new Map([
-  ["syrax_cold-syrax-ui-0.1.0.tgz", "@syrax_cold/syrax-ui"],
-  ["syrax_cold-syrax-tools-0.1.0.tgz", "@syrax_cold/syrax-tools"],
-  ["syrax_cold-syrax-0.1.0.tgz", "@syrax_cold/syrax"],
+  ["syrax_cold-syrax-ui-0.2.0.tgz", "@syrax_cold/syrax-ui"],
+  ["syrax_cold-syrax-tools-0.2.0.tgz", "@syrax_cold/syrax-tools"],
+  ["syrax_cold-syrax-0.2.0.tgz", "@syrax_cold/syrax"],
 ]);
 
 function tar(args) {
@@ -85,7 +85,7 @@ for (const [archive, expectedName] of archives) {
     throw new Error(`${archive}: packed LICENSE differs from the approved MIT license`);
   }
 
-  if (archive === "syrax_cold-syrax-0.1.0.tgz") {
+  if (archive === "syrax_cold-syrax-0.2.0.tgz") {
     const implementationFiles = entries.filter((entry) =>
       entry.startsWith("package/dist/") && entry.endsWith(".js"),
     );

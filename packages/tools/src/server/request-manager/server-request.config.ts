@@ -12,23 +12,27 @@ import type {
 let requestManager:
   ServerRequestManager | undefined;
 
+let requestConfig:
+  ServerRequestConfig | undefined;
+
 export function configureServerRequests(
   config: ServerRequestConfig
 ): ServerRequestManager {
+  requestConfig = { ...config };
   requestManager =
-    createServerRequestManager(config);
+    createServerRequestManager(requestConfig);
 
   return requestManager;
 }
 
 export function getServerRequestManager():
   ServerRequestManager {
-  if (!requestManager) {
-    throw new Error(
-      "Syrax ServerRequestManager is not configured. " +
-      "Call configureServerRequests before using server tools."
-    );
-  }
+  return requestManager ??
+    createServerRequestManager();
+}
 
-  return requestManager;
+/** Returns the optional shared config without creating global credentials. */
+export function getServerRequestConfig():
+  Readonly<ServerRequestConfig> | undefined {
+  return requestConfig;
 }

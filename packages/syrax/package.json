@@ -1,6 +1,6 @@
 {
   "name": "@syrax_cold/syrax",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Syrax - React UI components and server tools in one install",
   "type": "module",
   "license": "MIT",
@@ -42,8 +42,8 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@syrax_cold/syrax-tools": "^0.1.0",
-    "@syrax_cold/syrax-ui": "^0.1.0"
+    "@syrax_cold/syrax-tools": "^0.2.0",
+    "@syrax_cold/syrax-ui": "^0.2.0"
   },
   "peerDependencies": {
     "next": "^16.0.0",

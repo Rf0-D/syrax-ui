@@ -10,9 +10,8 @@ export const serverRequestConfigProperties = [
   {
     name: "baseURL",
     type: "string",
-    required: true,
     description:
-      "Default backend base URL.",
+      "Optional default for relative endpoints; falls back to SYRAX_SERVER_BASE_URL.",
   },
   {
     name: "hosts",
@@ -88,7 +87,7 @@ export const serverRequestOptionsProperties = [
     type: "string",
     defaultValue: "default",
     description:
-      "Selects a configured backend host.",
+      "Selects a configured host alias or provides an absolute base URL.",
   },
   {
     name: "params",

@@ -12,9 +12,9 @@ const npm = process.env.npm_execpath
 const temporaryRoot = await mkdtemp(join(tmpdir(), "syrax-release-validation-"));
 
 const tarballs = {
-  ui: resolve(artifacts, "syrax_cold-syrax-ui-0.1.0.tgz"),
-  tools: resolve(artifacts, "syrax_cold-syrax-tools-0.1.0.tgz"),
-  syrax: resolve(artifacts, "syrax_cold-syrax-0.1.0.tgz"),
+  ui: resolve(artifacts, "syrax_cold-syrax-ui-0.2.0.tgz"),
+  tools: resolve(artifacts, "syrax_cold-syrax-tools-0.2.0.tgz"),
+  syrax: resolve(artifacts, "syrax_cold-syrax-0.2.0.tgz"),
 };
 
 function run(args, cwd) {

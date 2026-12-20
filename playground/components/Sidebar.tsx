@@ -42,7 +42,7 @@ export default function Sidebar({
 
         <h2>Syrax UI</h2>
 
-        <span>v0.1.0</span>
+        <span>v0.2.0</span>
       </a>
 
       <p className="brand-description">
