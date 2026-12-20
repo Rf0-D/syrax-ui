@@ -1,4 +1,4 @@
-import { Button } from "@cold/syrax-ui";
+import { Button } from "@syrax_cold/syrax-ui";
 import { LegacyCodeBlock } from "../components/documentation";
 
 export default function CustomizationPage() {
@@ -43,7 +43,7 @@ export default function CustomizationPage() {
         </p>
 
         <LegacyCodeBlock
-          code={`import { Button } from "@cold/syrax-ui";
+          code={`import { Button } from "@syrax_cold/syrax-ui";
 
 <Button className="custom-button">
   Save changes
@@ -192,8 +192,8 @@ export default function CustomizationPage() {
        syrax-tools-components,
        components, utilities;
 
-@import "@cold/syrax-ui/styles.css";
-@import "@cold/syrax-tools/styles.css";
+@import "@syrax_cold/syrax-ui/styles.css";
+@import "@syrax_cold/syrax-tools/styles.css";
 @import "tailwindcss";`}
           language="css"
         />

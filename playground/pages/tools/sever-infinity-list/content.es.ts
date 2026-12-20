@@ -201,7 +201,7 @@ const es = {
         id: "styling-customization",
         title: "Estilos y personalización",
         paragraphs: [
-          "Importa `@cold/syrax-tools/styles.css`, sobrescribe tokens `--syrax-tools-*` y usa `className`, `listClassName` o `itemWrapperClassName`. `listClassName` reemplaza la clase de layout predeterminada.",
+          "Importa `@syrax_cold/syrax-tools/styles.css`, sobrescribe tokens `--syrax-tools-*` y usa `className`, `listClassName` o `itemWrapperClassName`. `listClassName` reemplaza la clase de layout predeterminada.",
         ],
         code: "styles",
         language: "tsx",

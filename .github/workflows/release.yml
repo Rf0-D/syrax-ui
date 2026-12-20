@@ -1,0 +1,103 @@
+name: Publish npm packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact synchronized version to publish
+        required: true
+        default: 0.1.0
+      confirmation:
+        description: Type publish to authorize npm publication
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: syrax-npm-release
+  cancel-in-progress: false
+
+jobs:
+  validate-and-publish:
+    if: inputs.confirmation == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: npm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.24.0"
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install an OIDC-capable npm CLI
+        run: npm install --global npm@latest
+
+      - name: Install dependencies
+        run: npm ci --include=dev
+
+      - name: Verify synchronized version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          node -e 'for (const path of ["packages/ui/package.json", "packages/tools/package.json", "packages/syrax/package.json"]) { const manifest = require(`./${path}`); if (manifest.version !== process.env.RELEASE_VERSION) throw new Error(`${path} is ${manifest.version}, expected ${process.env.RELEASE_VERSION}`); }'
+
+      - name: Require approved license file
+        run: test -f LICENSE
+
+      - name: Full validation
+        run: npm run release:check
+
+      - name: Generate and test tarballs
+        run: npm run test:packages
+
+      - name: Publish in dependency order with safe retries
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          publish_workspace() {
+            package_name="$1"
+            workspace="$2"
+
+            if npm view "${package_name}@${RELEASE_VERSION}" version >/dev/null 2>&1; then
+              echo "${package_name}@${RELEASE_VERSION} already exists; skipping."
+            else
+              npm publish --workspace "${workspace}" --access public --provenance
+            fi
+          }
+
+          wait_for_package() {
+            package_name="$1"
+            for attempt in 1 2 3 4 5 6; do
+              npm view "${package_name}@${RELEASE_VERSION}" version >/dev/null 2>&1 && return 0
+              sleep 10
+            done
+            echo "${package_name}@${RELEASE_VERSION} is not available from npm." >&2
+            return 1
+          }
+
+          publish_workspace "@syrax_cold/syrax-ui" "@syrax_cold/syrax-ui"
+          publish_workspace "@syrax_cold/syrax-tools" "@syrax_cold/syrax-tools"
+          wait_for_package "@syrax_cold/syrax-ui"
+          wait_for_package "@syrax_cold/syrax-tools"
+          publish_workspace "@syrax_cold/syrax" "@syrax_cold/syrax"
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: syrax-v${{ inputs.version }}
+          path: artifacts/
+          if-no-files-found: error
+
+# Configure the protected `npm` environment with required reviewers.
+# Prefer npm Trusted Publishing for this workflow. NPM_TOKEN is an optional
+# secure fallback for the first publication if the scope cannot configure OIDC
+# before the packages exist. Never store credentials in this repository.

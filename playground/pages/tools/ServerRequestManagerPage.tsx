@@ -10,7 +10,7 @@ import {
   Input,
   Field,
   FieldLabel,
-} from "@cold/syrax-ui";
+} from "@syrax_cold/syrax-ui";
 
 import Preview from "../../components/Preview";
 import PropertiesTable from "../../components/PropertiesTable";
@@ -52,7 +52,7 @@ const configurationExample = `import "server-only";
 
 import {
   createServerRequestManager,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 export const serverRequests =
   createServerRequestManager({
@@ -121,7 +121,7 @@ await serverRequests.post(
 
 const errorExample = `import {
   ServerRequestError,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 try {
   await serverRequests.get("/resource/");

@@ -11,14 +11,14 @@ const serverImportExample = `import {
   createServerRequestManager,
   configureServerRequests,
   SeverInfinityList,
-} from "@cold/syrax-tools/server";`;
+} from "@syrax_cold/syrax-tools/server";`;
 
 const componentImportExample = `import {
   Button,
   Input,
   Card,
   Dialog,
-} from "@cold/syrax-ui";`;
+} from "@syrax_cold/syrax-ui";`;
 
 export default function IntroductionPage() {
   return (

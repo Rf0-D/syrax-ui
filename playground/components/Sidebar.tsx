@@ -59,7 +59,7 @@ export default function Sidebar({
       {/* Footer */}
 
       <footer className="sidebar-footer">
-        @cold/syrax-ui
+        @syrax_cold/syrax-ui
       </footer>
     </aside>
   );

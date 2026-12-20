@@ -12,7 +12,7 @@ import {
    ======================================== */
 
 const installExample =
-  "npm install @cold/syrax-ui";
+  "npm install @syrax_cold/syrax-ui";
 
 const environmentExample =
   "BACKEND_URL=https://api.example.com";
@@ -21,7 +21,7 @@ const configExample = `import "server-only";
 
 import {
   configureServerRequests,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 const baseURL = process.env.BACKEND_URL;
 
@@ -90,7 +90,7 @@ const cacheExample = `const response =
 
 const wrapperExample = `import {
   SeverInfinityList,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 import {
   serverRequests,

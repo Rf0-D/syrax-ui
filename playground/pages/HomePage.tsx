@@ -43,7 +43,7 @@ export default function HomePage() {
           </p>
 
           <span className="landing-package">
-            @cold/syrax-ui
+            @syrax_cold/syrax-ui
           </span>
 
           <span className="landing-version">

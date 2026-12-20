@@ -8,8 +8,8 @@ import { LanguageProvider } from "./i18n";
    Syrax package styles
    ======================================== */
 
-import "@cold/syrax-ui/styles.css";
-import "@cold/syrax-tools/styles.css";
+import "@syrax_cold/syrax-ui/styles.css";
+import "@syrax_cold/syrax-tools/styles.css";
 
 /* ========================================
    Playground styles

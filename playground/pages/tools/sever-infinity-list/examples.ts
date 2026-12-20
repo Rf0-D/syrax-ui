@@ -1,9 +1,9 @@
 export const listExamples = {
   install: `# Future public release; the workspace packages are currently private.
-npm install @cold/syrax-tools react react-dom next`,
+npm install @syrax_cold/syrax-tools react react-dom next`,
 
   rootLayout: `// app/layout.tsx
-import "@cold/syrax-tools/styles.css";
+import "@syrax_cold/syrax-tools/styles.css";
 
 export default function RootLayout({ children }: Readonly<{
   children: React.ReactNode;
@@ -21,7 +21,7 @@ import {
   createServerListSearchParams,
   type ServerListFetcher,
   type ServerListParams,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 interface Publication {
   id: number;
@@ -148,7 +148,7 @@ export default async function ProductsPage({ searchParams }: {
 
   customAdapter: `import type {
   ServerListResponseAdapter,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 interface Product { id: string; name: string }
 
@@ -169,7 +169,7 @@ const adaptProducts: ServerListResponseAdapter<Product> =
   requestManager: `// lib/server-requests.ts
 import {
   configureServerRequests,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 export const serverRequests = configureServerRequests({
   baseURL: "https://api.example.com",

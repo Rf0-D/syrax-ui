@@ -1,4 +1,4 @@
-import { Input, Field, FieldLabel, FieldMessage } from "@cold/syrax-ui";
+import { Input, Field, FieldLabel, FieldMessage } from "@syrax_cold/syrax-ui";
 
 import Preview from "../components/Preview";
 import PropertiesTable from "../components/PropertiesTable";

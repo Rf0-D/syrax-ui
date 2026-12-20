@@ -10,13 +10,13 @@ import {
    Code examples
    ======================================== */
 
-const installationCode = `npm install @cold/syrax-ui`;
+const installationCode = `npm install @syrax_cold/syrax-ui`;
 
 const configurationCode = `import "server-only";
 
 import {
   configureServerRequests,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 export const serverRequests =
   configureServerRequests({

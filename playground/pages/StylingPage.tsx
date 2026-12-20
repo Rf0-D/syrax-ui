@@ -110,8 +110,8 @@ syrax-tools-spinner`}
         </p>
 
         <LegacyCodeBlock
-          code={`import "@cold/syrax-ui/styles.css";
-import "@cold/syrax-tools/styles.css";`}
+          code={`import "@syrax_cold/syrax-ui/styles.css";
+import "@syrax_cold/syrax-tools/styles.css";`}
           language="typescript"
         />
 

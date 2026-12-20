@@ -1,208 +1,131 @@
 import { LegacyCodeBlock } from "../components/documentation";
+import { useLanguage } from "../i18n";
+
+const copy = {
+  en: {
+    breadcrumb: "Getting Started / Installation",
+    title: "Installation",
+    lead: "Choose the package that matches your application. The packages are prepared for version 0.1.0 but are not yet published to npm.",
+    status: "The commands below describe the intended public installation flow. For pre-release validation, use the repository-generated tarballs.",
+    choose: "When to choose it",
+    install: "Install",
+    imports: "Imports and styles",
+    framework: "Framework requirements",
+    complete: {
+      title: "Complete Syrax",
+      choose: "Choose this for UI components and server tools in one dependency.",
+      framework: "React 18 or 19. Next.js is needed only when importing the server entry point.",
+    },
+    ui: {
+      title: "Syrax UI",
+      choose: "Choose this for browser-facing React components without server tools.",
+      framework: "React 18 or 19. Works with Vite and Next.js. Consumer projects do not need Tailwind CSS.",
+    },
+    tools: {
+      title: "Syrax Tools",
+      choose: "Choose this for request management, pagination adapters, and SeverInfinityList.",
+      framework: "Use the server entry only in server-compatible modules. SeverInfinityList requires Next.js App Router.",
+    },
+    stylesTitle: "Choose one stylesheet strategy",
+    stylesBody: "With the complete package, import the combined stylesheet or the selective stylesheets—not both. Non-visual server utilities do not require CSS.",
+  },
+  es: {
+    breadcrumb: "Primeros pasos / Instalación",
+    title: "Instalación",
+    lead: "Elige el paquete que corresponda a tu aplicación. Los paquetes están preparados para la versión 0.1.0, pero todavía no se han publicado en npm.",
+    status: "Los comandos siguientes describen el flujo de instalación público previsto. Para validar antes del lanzamiento, usa los tarballs generados por el repositorio.",
+    choose: "Cuándo elegirlo",
+    install: "Instalación",
+    imports: "Imports y estilos",
+    framework: "Requisitos del framework",
+    complete: {
+      title: "Syrax completo",
+      choose: "Elígelo para usar componentes UI y herramientas de servidor con una sola dependencia.",
+      framework: "React 18 o 19. Next.js solo es necesario al importar la entrada de servidor.",
+    },
+    ui: {
+      title: "Syrax UI",
+      choose: "Elígelo para componentes React de navegador sin herramientas de servidor.",
+      framework: "React 18 o 19. Funciona con Vite y Next.js. El proyecto consumidor no necesita Tailwind CSS.",
+    },
+    tools: {
+      title: "Syrax Tools",
+      choose: "Elígelo para gestión de solicitudes, adaptadores de paginación y SeverInfinityList.",
+      framework: "Usa la entrada de servidor solo en módulos compatibles con servidor. SeverInfinityList requiere Next.js App Router.",
+    },
+    stylesTitle: "Elige una estrategia de estilos",
+    stylesBody: "Con el paquete completo, importa la hoja combinada o las hojas selectivas, no ambas. Las utilidades de servidor no visuales no requieren CSS.",
+  },
+} as const;
+
+const options = [
+  {
+    key: "complete",
+    command: "npm install @syrax_cold/syrax",
+    example: `import { Button } from "@syrax_cold/syrax/ui";
+import { SeverInfinityList } from "@syrax_cold/syrax/server";
+import "@syrax_cold/syrax/styles.css";`,
+  },
+  {
+    key: "ui",
+    command: "npm install @syrax_cold/syrax-ui",
+    example: `import { Button } from "@syrax_cold/syrax-ui";
+import "@syrax_cold/syrax-ui/styles.css";`,
+  },
+  {
+    key: "tools",
+    command: "npm install @syrax_cold/syrax-tools",
+    example: `import { SeverInfinityList } from "@syrax_cold/syrax-tools/server";
+import "@syrax_cold/syrax-tools/styles.css";`,
+  },
+] as const;
 
 export default function InstallationPage() {
+  const { language } = useLanguage();
+  const text = copy[language];
+
   return (
     <article className="documentation">
       <header className="page-header">
-        <span className="breadcrumb">
-          Getting Started / Installation
-        </span>
-
-        <h1>Installation</h1>
-
-        <p>
-          Syrax provides independent packages that can
-          be installed separately or together, depending
-          on the requirements of your application.
-        </p>
+        <span className="breadcrumb">{text.breadcrumb}</span>
+        <h1>{text.title}</h1>
+        <p>{text.lead}</p>
       </header>
 
       <section className="preview-section">
-        <h2>Development status</h2>
-
-        <p className="description">
-          Syrax packages are currently private and
-          unpublished.
-        </p>
-
-        <p className="description">
-          The npm installation commands below describe
-          the intended installation process after the
-          public release.
-        </p>
+        <p className="description">{text.status}</p>
       </section>
 
-      <section className="preview-section">
-        <h2>Install Syrax UI</h2>
+      {options.map((option) => {
+        const optionCopy = text[option.key];
 
-        <p className="description">
-          Install Syrax UI to use reusable visual
-          components and its design system.
-        </p>
-
-        <LegacyCodeBlock
-          code="npm install @cold/syrax-ui"
-          language="bash"
-        />
-      </section>
-
-      <section className="preview-section">
-        <h2>Install Syrax Tools</h2>
-
-        <p className="description">
-          Install Syrax Tools to use reusable development
-          utilities and supported server-side functionality.
-        </p>
-
-        <LegacyCodeBlock
-          code="npm install @cold/syrax-tools"
-          language="bash"
-        />
-      </section>
+        return (
+          <section className="preview-section" key={option.key}>
+            <h2>{optionCopy.title}</h2>
+            <h3>{text.choose}</h3>
+            <p className="description">{optionCopy.choose}</p>
+            <h3>{text.install}</h3>
+            <LegacyCodeBlock code={option.command} language="bash" />
+            <h3>{text.imports}</h3>
+            <LegacyCodeBlock code={option.example} language="tsx" />
+            <h3>{text.framework}</h3>
+            <p className="description">{optionCopy.framework}</p>
+          </section>
+        );
+      })}
 
       <section className="preview-section">
-        <h2>Install both packages</h2>
-
+        <h2>{text.stylesTitle}</h2>
+        <p className="description">{text.stylesBody}</p>
         <LegacyCodeBlock
-          code="npm install @cold/syrax-ui @cold/syrax-tools"
-          language="bash"
-        />
+          code={`// Combined
+import "@syrax_cold/syrax/styles.css";
 
-        <p className="description">
-          Neither package requires the other.
-        </p>
-      </section>
-
-      <section className="preview-section">
-        <h2>Import styles once</h2>
-
-        <p className="description">
-          Import the required compiled stylesheets once
-          at the application level. Individual components
-          do not require repeated stylesheet imports.
-        </p>
-
-        <LegacyCodeBlock
-          code={`import "@cold/syrax-ui/styles.css";
-import "@cold/syrax-tools/styles.css";`}
-          language="typescript"
-        />
-
-        <p className="description">
-          Only import the stylesheets required by your
-          application. Non-visual tools such as
-          ServerRequestManager do not require CSS.
-        </p>
-      </section>
-
-      <section className="preview-section">
-        <h2>React with Vite</h2>
-
-        <p className="description">
-          In a React application using Vite, import the
-          required stylesheets in the application entry
-          point, typically src/main.tsx.
-        </p>
-
-        <LegacyCodeBlock
-          code={`// src/main.tsx
-
-import "@cold/syrax-ui/styles.css";
-import "@cold/syrax-tools/styles.css";
-
-import "./index.css";`}
+// Or selective
+import "@syrax_cold/syrax/ui/styles.css";
+import "@syrax_cold/syrax/tools/styles.css";`}
           language="tsx"
         />
-      </section>
-
-      <section className="preview-section">
-        <h2>Next.js App Router</h2>
-
-        <p className="description">
-          In a Next.js application using the App Router,
-          import the required global stylesheets in
-          the root layout.
-        </p>
-
-        <LegacyCodeBlock
-          code={`// app/layout.tsx
-
-import "@cold/syrax-ui/styles.css";
-import "@cold/syrax-tools/styles.css";
-
-import "./globals.css";`}
-          language="tsx"
-        />
-      </section>
-
-      <section className="preview-section">
-        <h2>Use a UI component</h2>
-
-        <p className="description">
-          Once the stylesheet has been loaded,
-          components can be imported independently
-          throughout your application.
-        </p>
-
-        <LegacyCodeBlock
-          code={`import { Button } from "@cold/syrax-ui";
-
-export default function App() {
-  return (
-    <Button variant="primary">
-      Save
-    </Button>
-  );
-}`}
-          language="tsx"
-        />
-      </section>
-
-      <section className="preview-section">
-        <h2>Use a server tool</h2>
-
-        <p className="description">
-          Server utilities must be used within a
-          compatible server environment and must
-          not be imported into client-only modules.
-        </p>
-
-        <LegacyCodeBlock
-          code={`import {
-  createServerRequestManager,
-} from "@cold/syrax-tools/server";
-
-export const serverRequests =
-  createServerRequestManager({
-    baseURL: process.env.API_URL!,
-  });`}
-          language="typescript"
-        />
-      </section>
-
-      <section className="preview-section">
-        <h2>Local development and testing</h2>
-
-        <p className="description">
-          Before the public release, developers with
-          access to the Syrax repository can build
-          and package the workspaces locally.
-        </p>
-
-        <LegacyCodeBlock
-          code={`npm ci --include=dev
-npm run build
-
-npm pack -w @cold/syrax-ui
-npm pack -w @cold/syrax-tools`}
-          language="bash"
-        />
-
-        <p className="description">
-          The generated tarballs can be installed in
-          external applications without publishing
-          the packages to a public registry.
-        </p>
       </section>
     </article>
   );

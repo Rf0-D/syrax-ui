@@ -6,7 +6,7 @@ import {
   CardDescription,
   CardContent,
   CardFooter,
-} from "@cold/syrax-ui";
+} from "@syrax_cold/syrax-ui";
 
 import Preview from "../components/Preview";
 

@@ -11,7 +11,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@cold/syrax-ui";
+} from "@syrax_cold/syrax-ui";
 
 import Preview from "../../../components/Preview";
 import { useLanguage } from "../../../i18n";
@@ -25,7 +25,7 @@ const productionCode = `// app/publications/page.tsx — Next.js Server Componen
 import {
   SeverInfinityList,
   type ServerListParams,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 export default async function PublicationsPage({
   searchParams,

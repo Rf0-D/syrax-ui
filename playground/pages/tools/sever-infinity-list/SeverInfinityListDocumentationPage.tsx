@@ -204,8 +204,8 @@ export default function SeverInfinityListDocumentationPage({
 
         <p className="docs-source-note">
           {language === "es"
-            ? "Referencia verificada contra la implementación actual de @cold/syrax-tools."
-            : "Reference verified against the current @cold/syrax-tools implementation."}
+            ? "Referencia verificada contra la implementación actual de @syrax_cold/syrax-tools."
+            : "Reference verified against the current @syrax_cold/syrax-tools implementation."}
         </p>
       </DocsPage>
     </DocsLayout>

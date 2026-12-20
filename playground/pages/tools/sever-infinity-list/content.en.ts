@@ -201,7 +201,7 @@ const en = {
         id: "styling-customization",
         title: "Styling and Customization",
         paragraphs: [
-          "Import `@cold/syrax-tools/styles.css`, override `--syrax-tools-*` tokens, and use `className`, `listClassName`, or `itemWrapperClassName`. A custom `listClassName` replaces the default item-container layout class.",
+          "Import `@syrax_cold/syrax-tools/styles.css`, override `--syrax-tools-*` tokens, and use `className`, `listClassName`, or `itemWrapperClassName`. A custom `listClassName` replaces the default item-container layout class.",
         ],
         code: "styles",
         language: "tsx",

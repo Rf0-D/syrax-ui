@@ -1,12 +1,13 @@
 {
-  "name": "@cold/syrax-tools",
+  "name": "@syrax_cold/syrax-tools",
   "version": "0.1.0",
-  "private": true,
   "description": "Syrax Tools - Native-first application infrastructure",
   "type": "module",
   "license": "MIT",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "**/*.css",
@@ -16,6 +17,10 @@
     "./server": {
       "types": "./dist/server/index.d.ts",
       "import": "./dist/server/index.js"
+    },
+    "./server/request": {
+      "types": "./dist/server/request.d.ts",
+      "import": "./dist/server/request.js"
     },
     "./styles.css": "./dist/styles.css"
   },
@@ -49,6 +54,23 @@
     "typescript": "^7.0.2"
   },
   "publishConfig": {
-    "access": "public"
-  }
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rf0-D/syrax-ui.git",
+    "directory": "packages/tools"
+  },
+  "homepage": "https://rf0-d.github.io/syrax-ui/",
+  "bugs": {
+    "url": "https://github.com/Rf0-D/syrax-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "server-components",
+    "infinite-list",
+    "pagination"
+  ]
 }

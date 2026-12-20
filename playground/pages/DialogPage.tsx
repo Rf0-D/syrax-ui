@@ -14,9 +14,9 @@ import {
   DialogContent,
   DialogFooter,
   DialogClose,
-} from "@cold/syrax-ui";
+} from "@syrax_cold/syrax-ui";
 
-import type { DialogSize } from "@cold/syrax-ui";
+import type { DialogSize } from "@syrax_cold/syrax-ui";
 
 import Preview from "../components/Preview";
 

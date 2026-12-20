@@ -1,0 +1,45 @@
+name: Validate distribution
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.24.0"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --include=dev
+
+      - name: Validate source, packages, and documentation
+        run: npm run release:check
+
+      - name: Inspect tarballs and validate independent consumers
+        run: npm run test:packages
+
+      - name: Upload inspected artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: syrax-packages-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error

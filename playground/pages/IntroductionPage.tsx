@@ -1,211 +1,86 @@
+import { useLanguage } from "../i18n";
+
+const copy = {
+  en: {
+    breadcrumb: "Getting Started / Introduction",
+    title: "Introduction",
+    lead: "Syrax is a native-first React ecosystem with independent UI and server-tool packages, plus one convenient complete installation.",
+    architecture: "Distribution architecture",
+    package: "Package",
+    choose: "Choose it for",
+    complete: "The complete ecosystem. Its browser-safe root and UI entries never re-export server-only modules.",
+    ui: "Accessible React components, compiled design tokens, and consumer-ready CSS without Tailwind at runtime.",
+    tools: "Server request infrastructure, pagination adapters, and SeverInfinityList for supported Next.js applications.",
+    boundaries: "Explicit boundaries",
+    boundariesBody: "UI and Tools remain independently installable. The complete package depends on both without copying their implementations. Server code is available only from explicit /server entry points.",
+    principles: "Core principles",
+    principlesBody: "Native browser behavior, accessibility, type safety, minimal dependencies, predictable APIs, and composition over unnecessary abstractions.",
+    status: "Release status",
+    statusBody: "Version 0.1.0 is being validated for the first public release. The packages are not yet available from npm and public APIs may still change before publication.",
+  },
+  es: {
+    breadcrumb: "Primeros pasos / Introducción",
+    title: "Introducción",
+    lead: "Syrax es un ecosistema React native-first con paquetes independientes de UI y herramientas de servidor, además de una instalación completa y conveniente.",
+    architecture: "Arquitectura de distribución",
+    package: "Paquete",
+    choose: "Úsalo para",
+    complete: "El ecosistema completo. Sus entradas raíz y UI son seguras para el navegador y nunca reexportan módulos exclusivos de servidor.",
+    ui: "Componentes React accesibles, tokens de diseño compilados y CSS listo para consumir sin Tailwind en tiempo de ejecución.",
+    tools: "Infraestructura de solicitudes de servidor, adaptadores de paginación y SeverInfinityList para aplicaciones Next.js compatibles.",
+    boundaries: "Límites explícitos",
+    boundariesBody: "UI y Tools siguen siendo instalables de forma independiente. El paquete completo depende de ambos sin copiar sus implementaciones. El código de servidor solo está disponible desde entradas /server explícitas.",
+    principles: "Principios centrales",
+    principlesBody: "Comportamiento nativo del navegador, accesibilidad, seguridad de tipos, dependencias mínimas, APIs predecibles y composición sobre abstracciones innecesarias.",
+    status: "Estado del lanzamiento",
+    statusBody: "La versión 0.1.0 está siendo validada para el primer lanzamiento público. Los paquetes todavía no están disponibles en npm y las APIs públicas aún pueden cambiar antes de la publicación.",
+  },
+} as const;
+
 export default function IntroductionPage() {
+  const { language } = useLanguage();
+  const text = copy[language];
+  const packages = [
+    ["@syrax_cold/syrax", text.complete],
+    ["@syrax_cold/syrax-ui", text.ui],
+    ["@syrax_cold/syrax-tools", text.tools],
+  ];
+
   return (
     <article className="documentation">
       <header className="page-header">
-        <span className="breadcrumb">
-          Getting Started / Introduction
-        </span>
-
-        <h1>Introduction</h1>
-
-        <p>
-          Syrax is a native-first ecosystem of reusable
-          React components and development tools focused
-          on simplicity, accessibility, modularity and
-          customization.
-        </p>
+        <span className="breadcrumb">{text.breadcrumb}</span>
+        <h1>{text.title}</h1>
+        <p>{text.lead}</p>
       </header>
 
       <section className="preview-section">
-        <h2>What is Syrax?</h2>
-
-        <p className="description">
-          Syrax provides reusable building blocks for
-          React and Next.js applications while prioritizing
-          native browser capabilities, predictable APIs
-          and minimal external dependencies.
-        </p>
-
-        <p className="description">
-          The ecosystem is organized into independent
-          packages that can be used separately or together,
-          depending on the requirements of your application.
-        </p>
-      </section>
-
-      <section className="preview-section">
-        <h2>Packages</h2>
-
+        <h2>{text.architecture}</h2>
         <div className="table-wrapper">
           <table className="props-table">
-            <thead>
-              <tr>
-                <th>Package</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-
+            <thead><tr><th>{text.package}</th><th>{text.choose}</th></tr></thead>
             <tbody>
-              <tr>
-                <td>
-                  <code>@cold/syrax-ui</code>
-                </td>
-                <td>
-                  Reusable visual components and
-                  a customizable design system.
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <code>@cold/syrax-tools</code>
-                </td>
-                <td>
-                  Reusable development tools,
-                  application utilities and
-                  infrastructure.
-                </td>
-              </tr>
+              {packages.map(([name, description]) => (
+                <tr key={name}><td><code>{name}</code></td><td>{description}</td></tr>
+              ))}
             </tbody>
           </table>
         </div>
       </section>
 
       <section className="preview-section">
-        <h2>Syrax UI</h2>
-
-        <p className="description">
-          Syrax UI provides accessible React components
-          with predefined visual styles, configurable
-          variants and CSS design tokens.
-        </p>
-
-        <p className="description">
-          Components are designed to remain independent
-          from application business logic and allow
-          developers to extend their appearance through
-          custom classes and CSS variables.
-        </p>
+        <h2>{text.boundaries}</h2>
+        <p className="description">{text.boundariesBody}</p>
       </section>
 
       <section className="preview-section">
-        <h2>Syrax Tools</h2>
-
-        <p className="description">
-          Syrax Tools provides reusable functionality
-          beyond traditional visual components.
-        </p>
-
-        <p className="description">
-          It currently includes server-side request
-          management, infinite list rendering and
-          pagination adapters for supported Next.js
-          environments.
-        </p>
-
-        <p className="description">
-          Tools is designed to grow with additional
-          server-side and client-side utilities without
-          depending on Syrax UI.
-        </p>
+        <h2>{text.principles}</h2>
+        <p className="description">{text.principlesBody}</p>
       </section>
 
       <section className="preview-section">
-        <h2>Core principles</h2>
-
-        <div className="table-wrapper">
-          <table className="props-table">
-            <thead>
-              <tr>
-                <th>Principle</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>Native First</td>
-                <td>
-                  Prioritize native HTML semantics and
-                  browser capabilities.
-                </td>
-              </tr>
-
-              <tr>
-                <td>Accessible</td>
-                <td>
-                  Respect keyboard navigation,
-                  native interaction and ARIA semantics.
-                </td>
-              </tr>
-
-              <tr>
-                <td>Customizable</td>
-                <td>
-                  Provide default styles without
-                  imposing a fixed visual identity.
-                </td>
-              </tr>
-
-              <tr>
-                <td>Modular</td>
-                <td>
-                  Keep packages and functionality
-                  independently maintainable.
-                </td>
-              </tr>
-
-              <tr>
-                <td>Reusable</td>
-                <td>
-                  Separate reusable functionality
-                  from application business logic.
-                </td>
-              </tr>
-
-              <tr>
-                <td>Composable</td>
-                <td>
-                  Favor composition over unnecessary
-                  abstractions.
-                </td>
-              </tr>
-
-              <tr>
-                <td>Type Safe</td>
-                <td>
-                  Provide strongly typed and predictable
-                  public APIs.
-                </td>
-              </tr>
-
-              <tr>
-                <td>Minimal Dependencies</td>
-                <td>
-                  Avoid external dependencies without
-                  a concrete technical justification.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="preview-section">
-        <h2>Development status</h2>
-
-        <p className="description">
-          Syrax is currently under active development.
-          Both packages are maintained in a shared
-          monorepo and are not yet publicly available
-          through npm.
-        </p>
-
-        <p className="description">
-          Public APIs may evolve as components and
-          tools are implemented, tested and validated
-          before their first public release.
-        </p>
+        <h2>{text.status}</h2>
+        <p className="description">{text.statusBody}</p>
       </section>
     </article>
   );

@@ -25,14 +25,14 @@ const exportsExample = `import {
   getServerRequestManager,
   ServerRequestError,
   ServerRequestAuthError,
-} from "@cold/syrax-tools/server";
+} from "@syrax_cold/syrax-tools/server";
 
 import type {
   ServerRequestManager,
   ServerRequestConfig,
   ServerRequestOptions,
   ServerRequestResponse,
-} from "@cold/syrax-tools/server";`;
+} from "@syrax_cold/syrax-tools/server";`;
 
 export default function ApiReferencePage() {
   return (

@@ -1,0 +1,86 @@
+{
+  "name": "@syrax_cold/syrax",
+  "version": "0.1.0",
+  "description": "Syrax - React UI components and server tools in one install",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./dist/server.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui.d.ts",
+      "import": "./dist/ui.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./ui/styles.css": "./dist/ui/styles.css",
+    "./tools/styles.css": "./dist/tools/styles.css"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "typecheck": "tsc --noEmit",
+    "build:js": "tsc -p tsconfig.build.json",
+    "build:css": "node scripts/build-css.mjs",
+    "build": "npm run clean && npm run typecheck && npm run build:js && npm run build:css",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@syrax_cold/syrax-tools": "^0.1.0",
+    "@syrax_cold/syrax-ui": "^0.1.0"
+  },
+  "peerDependencies": {
+    "next": "^16.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rf0-D/syrax-ui.git",
+    "directory": "packages/syrax"
+  },
+  "homepage": "https://rf0-d.github.io/syrax-ui/",
+  "bugs": {
+    "url": "https://github.com/Rf0-D/syrax-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "components",
+    "ui",
+    "server-components"
+  ]
+}

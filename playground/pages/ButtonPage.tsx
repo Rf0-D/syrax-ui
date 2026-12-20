@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@cold/syrax-ui";
+import { Button } from "@syrax_cold/syrax-ui";
 import Preview from "../components/Preview";
 import PropertiesTable from "../components/PropertiesTable";
 
